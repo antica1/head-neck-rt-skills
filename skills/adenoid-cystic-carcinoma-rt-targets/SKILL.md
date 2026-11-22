@@ -1,7 +1,7 @@
 ---
 name: adenoid-cystic-carcinoma-rt-targets
 description: "腺样囊性癌ACC术后放疗靶区勾画——面神经径路/颅底孔道、PNI追踪。Postoperative RT for adenoid cystic carcinoma — nerve pathway coverage, skull base foramen."
-version: 1.8.1
+version: 1.9.1
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -21,6 +21,13 @@ metadata:
 | **推理版**（默认） | 病史→分期→逐层靶区（推理+循证）→剂量→OAR→讨论 | ~10 页 | 默认，直接输出 |
 | **简约版** | 仅靶区+剂量表+决策要点 | ~1 页 | 用户明确要求时 |
 | **教学版** | 面向基层/低年资住院医生，以例带教 | ≤150行/1500字 | 用户明确要求时 |
+
+### 推理版 HTML 报告结构（默认交付形态）
+
+- **配色**：病例/靶区报告用**暖金配色**（深棕渐变表头 #4A3F28→#8A7443、米白底 #FFFDF9）；**深蓝模板只用于幻灯与教学版**——两套不能混用。
+- **章节顺序**（缺章节按病例调整，但顺序不要打乱）：① 本病例的关键点（把决定靶区的 2–3 条信息挑出来单独说）→ ② 分期口径核对 → ③ 神经径路定位（症状→分支→孔→终点）→ ④ Tier 判定 + 两种情形分支 → ⑤ 靶区分层与处方（含分阶段）→ ⑥ 情形变化调整表（"如果…则…"）→ ⑦ 勾画操作要点 → ⑧ 豁免区与剂量学取舍 → ⑨ OAR → ⑩ 系统治疗与随访 → ⑪ 待确认信息（**按对靶区影响排序**）→ ⑫ 病程录摘要（共享模板骨架）→ 主要依据。
+- **信息不全时照出**：按最可能的假定给完整方案，同时把"待确认"单列一节并说明每条会改变什么；不要因缺资料只给框架。
+- **交付前验证**：浏览器打开 `file:///` 路径，用 `[...document.querySelectorAll('table')].filter(t=>t.scrollWidth>t.parentElement.clientWidth).length` 查表格溢出，再截图目视一遍；首版 HTML 存桌面。
 
 ### 教学版六段式（被要求时使用）
 
@@ -54,13 +61,15 @@ metadata:
 | 7 | **腭部中线规则**：近中线/跨中线 + PNI+ → 对侧腭大孔→翼腭窝→圆孔必须预防照射，至少到圆孔开口（Tier 2 级高度）54 Gy；翼腭窝增宽/同侧神经症状 → 同侧照至海绵窦底（Tier 1 级），对侧仍至少到圆孔开口 | 硬腭 ACC 距中线 <1 cm 或跨中线 |
 | 8 | **颈照射三指征**：实体型、口裂以下原发（舌/口底/颌下腺/舌下腺）、病理 LN+，任一条 → 同侧预防性 Ib+II+III | 满足任一指征 |
 | 9 | **口裂以上不照颈**：口裂以上（硬腭/软腭/鼻腔/鼻窦/上牙龈）+ 非实体型（筛状/管状）+ 无 LN 转移 → 不做预防性颈照射 | 三条件同时满足 |
-| 10 | **双侧颈铁律**：口底/舌下腺 + 实体型 + 同侧 LN+ → 双侧 Ib+II+III（口底为双侧淋巴引流枢纽，仅照同侧不够） | 舌下腺/口底近中线原发且已证转移 |
+| 10 | **双侧颈铁律（仅中线结构原发适用）**：口底/舌下腺 + 实体型 + 同侧 LN+ → 双侧 Ib+II+III（口底为双侧淋巴引流枢纽，仅照同侧不够）。**颌下腺不适用本条**——侧性器官，双侧口底与否取决于病理恶性程度及手术是否破坏颌下三角与口底肌群间筋膜（见 2.4 侧性肿瘤规则与 2.5 表） | 舌下腺/口底近中线原发且已证转移 |
 | 11 | **剂量分层**：高危（R1/R2 切缘、Tier 1 PNI）66 Gy/33 fx；中危（Tier 2）与 R0 无 PNI 均 60 Gy/30 fx；神经径路与颈部预防量 50–54 Gy | 按切缘状态与 PNI 层级定处方 |
 | 12 | **面神经三域证据**：病理+面瘫+MRI 三者均确认 → 茎乳孔垂直段 60–66 Gy（上垂直段手术不可及）；未确认 → 垂直段仅预防 50–54 Gy，水平段（岩骨内）禁止照射（耳蜗 Dmean ≤45 Gy）；MRI 增粗≠肿瘤受侵 | 腮腺 ACC 面神经评估 |
 | 13 | **鼻腔鼻窦 ACC 独立处理**：PNI 通路为 V2+V3+翼管神经，翼腭窝为必覆盖关键结构；切缘阳性对 OS/DFS 无显著影响（跳跃性 PNI）→ 更强调 PORT；多处切缘阳性/软组织受侵 → 66 Gy | 鼻腔/鼻窦 ACC |
 | 14 | **CAP 化疗**：顺铂 50–80 mg/m² + 多柔比星 40–60 mg/m² + 环磷酰胺 400–600 mg/m²，d1，q3–4w | 快速生长、症状明显、不可切除、复发、转移性 ACC |
 | 15 | **切缘阴性≠肿瘤床安全**：手术记录未描述但肿瘤曾临近"不易切净区"（茎乳孔/腮腺深叶/颅底/翼腭窝/颏结节/前上门牙-鼻底硬腭）仍需考虑加量；四类加量指征：①R1/R2 ②ENE+ ③不易切净区 ④不手术 T4/T4b 临近颅底/脑膜/眼眶/颈动脉 | 所有术后病例的加量决策 |
 | 16 | **影像阴性不豁免径路**：翼腭窝残余（V2 主干径路）时圆孔/海绵窦影像阴性**不可**作为停照理由——跳跃性 PNI 下影像阴性 NPV 有限；照到海绵窦下缘即止（保 III/IV/V1/VI），病理回报 V2 神经内侵犯再升 Tier 1 全窦 60 Gy | 翼腭窝/上颌神经残余病例的径路终点判定 |
+| 17 | **术前感觉症状按 Tier 1 准备**：术前已有麻木/疼痛（感觉神经症状）+ 术中所见神经粘连 → 先按 Tier 1 出方案（全海绵窦至 Meckel 腔 60 Gy），不等病理；病理回报仅"小神经分支神经周侵犯"才可退到窦下缘 56 Gy。理由：症状是神经事件的临床表现，其预测力不弱于病理报告一句"见神经侵犯"，而病理取材存在抽样误差 | 腮腺/颌面部 ACC 伴术前感觉症状 |
+| 18 | **症状分布定分支，"脸麻"不足以定位**：勾画前先问清麻木/疼痛的解剖分布，分布不同则靶区形态与颅底终点完全不同（对照 §1.3B 表）。未问清就出方案 → 大概率照错分支 | 所有伴感觉症状的头颈 ACC |
 
 > ⚠️ 以上铁律即使正文未逐条提及也自动适用。
 
@@ -212,6 +221,22 @@ The CTV should follow the course of the relevant trigeminal branches from the pr
 - Narrow to 3-5mm within bony canals
 - The pathway should logically connect the primary site to the cavernous sinus
 
+### 1.3B 症状定位 → 分支 → 颅底孔 → 靶区终点
+
+> 病史写"面部麻木伴疼痛"只给了症状、没给分支。勾画前必须落到具体分布区——**这一步决定整个靶区的形状，比 T 分期重要**。腮腺原发以耳颞神经最常受累（该神经穿行腮腺上极与颞下颌关节后方）。
+
+| 受累分支 | 麻木/疼痛分布 | 径路 | 靶区终点 |
+|------|------------|------|---------|
+| **耳颞神经**（V3，腮腺原发最常见） | 耳前、颞部、颧弓上方、耳廓前部、颞下颌关节区 | 腮腺上极 → 髁突颈内侧/TMJ 后方（沿颞浅动脉）→ 翼外肌间隙 → 卵圆孔 | 卵圆孔 → 三叉神经节 → 同侧海绵窦 |
+| **下牙槽神经**（V3） | 下唇、颏部、下颌牙及牙龈 | 卵圆孔 → 下颌孔 → 下颌管 | 海绵窦 **+ 向下追踪下颌管至颏孔**（靶区体积显著不同） |
+| **舌神经**（V3） | 舌前 2/3 感觉异常、味觉改变 | 卵圆孔 → 翼内肌与下颌支之间 → 口底 | 卵圆孔 → 海绵窦 |
+| **上颌神经**（V2） | 上唇、鼻侧、颊前部、上牙 | 圆孔 → 翼腭窝 → 眶下管 | 圆孔 → 海绵窦（腮腺原发少见，需影像支持） |
+| **耳大神经**（C2–3，颈丛） | 耳垂、耳后下部、下颌角皮肤 | 沿胸锁乳突肌表面，不入颅 | 只到腮腺床下界，**不追颅底** |
+| 面神经（VII，运动） | 通常无感觉症状（可有耳深部痛） | 茎乳孔 → 面神经管垂直段 | 垂直段预防 50–54 Gy；岩骨内水平段不照 |
+
+- 分布区未记录时，报告须写明"按耳颞神经(V3)规划，其余分支待补"，并把"麻木/疼痛具体部位"列为第一条待确认项——不要静默假定。
+- 若症状实际在下唇/颏部而靶区只照到卵圆孔，下颌管整段漏靶；这是本类病例最常见的整块漏靶方式。
+
 ---
 
 ## Section 2 — Neck Node Management in ACC
@@ -280,14 +305,18 @@ ACC Post-Op Neck Irradiation Decision
                         对侧风险）
 ```
 
-> **新增规则：口底/舌下腺 + 实体型 + 同侧 LN+ → 双侧颈照射。** 舌下腺位于口底，口底是双侧淋巴引流的枢纽通道。实体型已证明具有转移能力——一旦同侧 LN+，对侧颈淋巴站通过口底血管网处于高危。此时仅照同侧是不够的。
+> **规则：口底/舌下腺 + 实体型 + 同侧 LN+ → 双侧颈照射。** 舌下腺位于口底、近中线，属中线结构，口底是双侧淋巴引流的枢纽通道。实体型已证明具有转移能力——一旦同侧 LN+，对侧颈淋巴站通过口底血管网处于高危。此时仅照同侧是不够的。
+>
+> **适用前提（2026-11-19 裁定）：仅中线结构原发（口底/舌下腺）。颌下腺是侧性器官，不得直接套用本条。** 颌下腺病例的双侧口底/对侧照射判断：①病理恶性程度（实体型/高级别）；②手术是否破坏颌下三角区与口底肌群间的筋膜间隔——若破坏、肿瘤进入口底肌间隙，整个口底可能需纳入照射。病理分级改变的是剂量与颈范围，不自动改变“哪些站该照”。
+>
+> **舌下腺/颌下腺病例必先反问四项**：①病灶大小 ②是否接近中线 ③口底肌群是否受累 ④病理类型（分级/实体型）。信息不全先补齐再定双侧与否。
 
 ### 2.5 Salivary Gland-Specific Considerations
 
 | Primary Site | Typical Neck Management | Rationale |
 |-------------|------------------------|-----------|
 | **Parotid gland** | No prophylactic neck RT (unless solid type) | Lymphatic drainage from parotid is minimal |
-| **Submandibular gland** | Consider prophylactic Ib + II (even non-solid) | This is at/below the oral fissure level |
+| **Submandibular gland** | Consider prophylactic ipsilateral Ib + II (even non-solid)。同侧口底/对侧照射**不按铁律10自动给予**：需病理恶性程度高，且/或手术破坏颌下三角-口底肌群筋膜间隔（肿瘤入肌间隙→口底纳入照射） | Lateral organ; 与口底间有筋膜间隔，不同于舌下腺（中线结构） |
 | **Sublingual gland** | Prophylactic Ib + II (below oral fissure, rich lymphatic drainage). **If solid type + ipsilateral LN+ → bilateral neck.** | Sublingual gland = floor of mouth → bilateral lymphatic highway. Midline proximity + proven metastatic capacity = contralateral nodes at risk. |
 | **Hard palate** | No prophylactic neck RT (unless solid type) | Above oral fissure, minimal lymphatic spread |
 | **Minor salivary glands (buccal, palate)** | No prophylactic neck RT (unless solid type) | Above oral fissure |
@@ -382,6 +411,19 @@ Stylomastoid foramen
 | **Horizontal (intratemporal) segment** | **DO NOT irradiate** | — | Irradiating the horizontal segment within the petrous temporal bone would significantly increase dose to the **cochlea and vestibular apparatus** → sensorineural hearing loss |
 
 **Key distinction from V3 pathway**: The trigeminal pathway (V3 → foramen ovale → cavernous sinus) is the primary route of ACC perineural spread from the parotid. The facial nerve pathway (CN VII → stylomastoid foramen → internal acoustic meatus) is a secondary concern that requires rigorous evidence before escalating the CTV, because the cost of over-coverage is inner ear toxicity.
+
+#### 「面神经 Dmax ≤54 Gy」的适用范围——别用它削瘤床剂量
+
+> 这条限量约束的是**未受侵、仅需预防的神经节段**（典型为茎乳孔垂直段）。面神经主干与分支本身走在腮腺瘤床内、与肿瘤粘连的节段，按定义就是瘤床的一部分，必然接受 60–66 Gy——物理上不可能同时满足 54 Gy 上限。
+
+| 节段 | 剂量 | 说明 |
+|------|------|------|
+| 腮腺内主干/分支（位于瘤床、与肿瘤粘连） | 按瘤床 60–66 Gy | 属手术不易切净区；报告记录实际剂量，不设人为上限 |
+| 茎乳孔垂直段（未确认受侵） | 预防 50–54 Gy | 此处才适用 ≤54 Gy 约束 |
+| 岩骨内水平段 | 不照 | 保护耳蜗/迷路 |
+
+- 面神经功能在随访中作为观察项记录，不能反过来当成降低瘤床剂量的理由。
+- 同理：**面神经粘连不是照射面神经径路的理由**（那是运动神经），但粘连界面是瘤床高危区——两者在处方上分开处理，常被混为一谈。
 
 #### Contouring guidance —Stylomastoid vertical segment
 
