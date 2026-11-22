@@ -1,7 +1,7 @@
 ---
 name: npc-rt-target-delineation
 description: "鼻咽癌NPC放疗靶区勾画——颅底孔道、海绵窦、逐级CTV构建。Lancet 2025 & IG-2024。Precision NPC target volume delineation — skull base foramina, cavernous sinus, stepwise CTV."
-version: 1.3.0
+version: 1.3.1
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -73,6 +73,7 @@ metadata:
 | 9 | 诱导化疗后GTV用化疗前范围+化疗后残留 | 诱导化疗后勾画 |
 | 10 | ENE=N3（一票升级） | 影像/病理ENE阳性（RP除外） |
 | 11 | 选择性豁免下颈（马骏Lancet Oncol 2022） | N0-N1期豁免阴性侧IV/Vb |
+| 12 | 复发再程：首程预防规则（双侧岩尖卵圆孔/全鼻咽黏膜/CTVnd上界/ENI）一律作废，只照复发灶与解剖连续通路 | 复发 NPC 再程靶区（§十二） |
 
 ---
 
@@ -481,12 +482,53 @@ metadata:
 
 ---
 
-## 十二、参考文献
+## 十二、复发再程放疗的靶区（rT 分期）
+
+> 首程靶区规则不能平移到再程。再程以限毒为先，只照复发灶与解剖连续通路。剂量与准入见 `reirradiation-plan-recommend` §6.10。
+
+### 12.1 再程作废的首程规则
+
+| 首程规则 | 为何在再程作废 |
+|------|------|
+| 岩尖 + 卵圆孔双侧覆盖（铁律 2） | 预防性规则；再照不做预防，仅含受累侧与受累孔道 |
+| 全鼻咽黏膜入 CTVp_Mid | 首程已受高剂量，再照全黏膜→鼻咽坏死/大出血 |
+| CTVnd 上界锚定颈静脉孔颅底（铁律 5） | 属颈预防逻辑；再照不做颈部预防 |
+| 双侧 II/III/Va + 双侧 RP 外侧（ENI） | 再照不做选择性淋巴结照射 |
+| 后鼻腔 ≥5 mm 必含、T3-4 常规全斜坡 | 仅受累段（解剖不连续法则同样适用） |
+
+### 12.2 勾画顺序（再程）
+
+```
+1. GTV-T：治疗前（化/免前）增强 MRI 定颅底骨破坏、海绵窦、翼腭窝、鼻窦范围；
+          治疗后 T1+C 定软组织残留；边界不清时 PET/CT 或 DWI 校正
+2. CTV-T = GTV-T + 3-5 mm，解剖屏障修回（不越硬膜入脑、不进眶内容、不越骨皮质入颞下窝）
+3. 孔道延伸：仅实际受侵/毗邻的破裂孔、翼管、圆孔（V2）、卵圆孔（V3）
+4. 海绵窦受侵 → 同侧全壁 + Meckel 腔；斜坡 → 仅受累段
+5. GTV-N：受累淋巴结（如咽后外侧组）按治疗前范围；
+          CTV-N = +3-5 mm，限于咽后间隙（内界椎前筋膜/头长肌，外界颈内动脉鞘），不跨中线
+6. PTV = CTV + 3 mm；每日 CBCT；预设自适应触发（退缩/体重下降/水肿）
+7. 不照：对侧咽后、阴性颈区、未受累窦腔、既往已受高剂量的全黏膜区
+```
+
+### 12.3 常见错误
+
+- 把首程的「双侧岩尖卵圆孔」「全鼻咽黏膜」直接搬过来 → 鼻咽坏死与颅底骨坏死风险成倍上升，而复发灶外侧并未受累。
+- 只按治疗后残留勾 GTV（漏治疗前范围）→ 缩退部分漏在靶区外，影像学 CR 者尤其危险（同铁律 9 原理）。
+- 习惯性加颈预防 → 再照场景无证据且显著增加急性与晚期毒性。
+- 用整体累积 EQD2 一刀切否决 → 肿瘤区必然超阈，把靶区也砍掉；裁决应在具体 OAR 的空间重叠。
+
+---
+
+## 十三、参考文献
 
 1. Tang LL, et al. Primary target volume delineation for NPC. *Lancet Oncol*. 2025. PMID:40907526.
 2. Tang LL, et al. Neck target volume delineation for NPC. *Lancet Oncol*. 2025. PMID:40907527.
 3. Lin SJ, et al. International Consensus Guideline (2024 Version). *Int J Radiat Oncol Biol Phys*. 2025. PMID:40419028.
 4. AJCC/UICC 9th Edition. Nasopharyngeal Carcinoma Staging. 2025.
+5. You R, et al. Hyperfractionation compared with standard fractionation in IMRT for locally advanced recurrent NPC: phase 3 trial. *Lancet*. 2023;401:917-927. PMID:36842439.
+6. Ng WT, et al. International Recommendations on Reirradiation by IMRT for Locally Recurrent NPC. *Int J Radiat Oncol Biol Phys*. 2021;110:682-695. PMID:33571626.
+7. Li JS, et al. International Recommendations on Postoperative Management for Potentially Resectable Locally Recurrent NPC. *Int J Radiat Oncol Biol Phys*. 2024;120:1294-1306. PMID:39009321.
+8. Jiang W, et al. Treatment of Recurrent and/or Metastatic NPC: CSCO and ASCO Joint Guideline. *J Clin Oncol*. 2026. PMID:43008245.
 
 
 ---

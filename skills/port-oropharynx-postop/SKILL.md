@@ -1,7 +1,7 @@
 ---
 name: port-oropharynx-postop
 description: "Self-contained oropharynx PORT module — surgical bed fusion, mandatory checklist, 4 oropharynx subsites CTV (tonsil, BOT, soft palate, pharyngeal wall), RP by pharyngeal-wall involvement, 1cm-from-midline threshold for contralateral neck, TORS specifics, neck management, margins, PNI, dose strategy, and evidence base."
-version: 1.0.2
+version: 1.0.3
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -179,6 +179,8 @@ metadata:
 | 中线/双侧 | **双侧 II+III+IV**（距中线≤1cm 或过中线）；RP 按咽侧壁受累定——累及→同侧必照，未累及→同侧带及一点、对侧不照 |
 | 近会厌谷 | 向下至会厌谷和舌会厌皱襞 |
 
+> **分期口径**：DOI 是口腔癌 T 分期参数，舌根按口咽以最大径分期——病灶含舌体成分或曾按口腔口径书写时，报告中两口径并列注明，避免后续治疗决策误读。
+
 ---
 
 ## 三、颈部淋巴结——口咽癌术后
@@ -208,7 +210,7 @@ metadata:
 | 文献 | 来源 |
 |------|------|
 | NCCN Guidelines H&N Cancers v.2025 | NCCN |
-| ESTRO 2025: Post-op CTV for OCSCC | Evans M et al. |
+| ESTRO 2025: Post-op CTV for OCSCC | Evans M et al. Radiother Oncol. 2025;212:111135. PMID: 40925473 |
 | 张爱琳等. 口咽癌不同治疗模式的复发分析. 九院. 2025 | 九院 |
 | 九院进修班课件：口咽癌放疗. 2025 | 九院 |
 
@@ -236,6 +238,7 @@ metadata:
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-11-18 | v1.0.3 | ESTRO 2025 补 PMID 40925473；§2.4 新增舌根分期口径两口径并列注 |
 | 2026-10-12 | v1.0.2 | 2026-10-12 朱国培批复：口咽双颈按距中线 1cm 阈值；RP 按咽侧壁受累分层（累壁→同侧必照；未累壁→同侧带及一点、对侧不照；双侧 RP 避免常规照射）；删除"RP必照/双侧必照"绝对表述 |
 
 ---

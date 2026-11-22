@@ -1,7 +1,7 @@
 ---
 name: port-oral-postop
 description: "Self-contained oral cavity PORT module — surgical bed fusion, mandatory checklist, 8 oral subsites CTV, transit nodes (VIII/IX), RP decisions, floor-of-mouth rule (single midline structure), flap handling, neck management, margins, PNI, dose strategy, OSF/betel-quid special management, 9-step method, and evidence base."
-version: 1.6.2
+version: 1.6.3
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -799,6 +799,7 @@ CTV = "重建术前 GTV-P + 1 cm" 与 "手术缺损区/皮瓣 + 0.5 cm" 的**复
 ### 9C.3 骨切缘与重建
 
 - **没动锯子就没有 R0**：手术仅骨面剥离／刮除而未行骨切除 → 骨切缘按阳性处理，按 R1 走剂量（缩野加量 66 Gy），骨受累段全层 + 骨外 5 mm 入高危 CTV。
+- **术后早期骨强化灶不自动按骨侵犯提级**：术后数周内下颌骨斑片状强化可为骨髓炎／骨髓水肿等术后改变——定性由临床与影像复核给出；定性未明列待确认并给分支剂量（常规 60 Gy ／ 骨侵犯 66 Gy＋沿下颌管至下颌孔），随访进展再提级。
 - 节段切除：截骨端两侧各外放 1 cm（铁律 12）；骨切缘 <1 cm 属加量范畴。
 - 重建：腓骨瓣的**腓骨本身不是靶区**，其周围软组织与钛板／重建板周围软组织入 CTV；金属伪影下以术前 MRI 与手术记录为准，配准用骨性配准（§三B.2）。
 
@@ -849,8 +850,8 @@ CTV = "重建术前 GTV-P + 1 cm" 与 "手术缺损区/皮瓣 + 0.5 cm" 的**复
 |------|------|
 | CSCO 头颈部肿瘤诊疗指南 2024 | 中国临床肿瘤学会 |
 | NCCN Guidelines Head and Neck Cancers v.2025 | NCCN |
-| ESTRO 2025: Post-op CTV delineation for OCSCC | Evans M et al. Radiother Oncol. 2025 |
-| Grégoire V et al. Neck node levels: DAHANCA/EORTC/RTOG consensus. Radiother Oncol. 2013 | — |
+| ESTRO 2025: Post-op CTV delineation for OCSCC | Evans M et al. Radiother Oncol. 2025;212:111135. PMID: 40925473 |
+| Grégoire V et al. CT-based delineation of lymph node levels in the node-negative neck: DAHANCA/EORTC/GORTEC/NCIC/RTOG consensus. Radiother Oncol. 2003;69(3):227-236. PMID: 14644481 | — |
 | 中国口腔癌术后放疗靶区勾画专家共识 | 中华口腔医学会/中华放射肿瘤学会 |
 | Cho Y et al. Local recurrence after reconstruction. Head Neck. 2019 | — |
 | Carsuzaa F et al. PORT with flaps: GORTEC/HNCIG. Radiother Oncol. 2023 | GORTEC |
@@ -906,6 +907,7 @@ CTV = "重建术前 GTV-P + 1 cm" 与 "手术缺损区/皮瓣 + 0.5 cm" 的**复
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-11-18 | v1.6.3 | 参考文献补核实 PMID（Evans 40925473；Grégoire 换为已核实的 2003 颈部分区共识 14644481，替换未核实的 2013 行）；§9C.3 新增术后早期骨强化灶不自动提级与分支剂量 |
 | 2026-10-12 | v1.6.1 | 2026-10-12 朱国培批复：新增 §2.6B 腭部入靶总原则（硬腭/软腭非常规靶区，"能不照就不照"）；§五切缘表新增中重度异型增生行（按 R1 缩野加量 66 Gy，不升格同期化疗）；病例 4 加注 RP 指征源于咽侧壁受累 |
 
 ---

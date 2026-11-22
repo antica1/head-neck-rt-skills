@@ -1,13 +1,13 @@
 ---
 name: reirradiation-plan-recommend
 description: "头颈癌再程放疗方案推荐——患者选择/灾难风险走廊/空间剂量累积/Quad-Shot/SBRT+IO/BED计算。Re-irradiation — patient selection, catastrophic risk corridor, spatial dose accumulation, Quad-Shot, SBRT+IO."
-version: 1.6.0
+version: 1.7.0
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
   hermes:
     tags: [head-neck, radiotherapy, reirradiation, SBRT, immunotherapy, cumulative-dose]
-    triggers_on: [再程放疗, 再照射, 复发再程, 二次放疗, 放疗后复发, 累积剂量, 累积BED, EQD2, 间隔修复, Quad-Shot, SBRT再程, IO增敏, 免疫增敏, 骨寡转移, 寡转移SBRT, 脊髓限量, 首程剂量, SBRT补量, 常规分割补量, 放射性骨坏死, reirradiation, re-irradiation, cumulative dose, salvage radiotherapy, 靶区教学, 教学版]
+    triggers_on: [再程放疗, 再照射, 复发再程, 复发鼻咽癌, 鼻咽再程, NPC再程, 二次放疗, 放疗后复发, 累积剂量, 累积BED, EQD2, 间隔修复, Quad-Shot, SBRT再程, SBRT+PD-1, IO增敏, 免疫增敏, 质子再照, 重离子再照, 碳离子, 粒子治疗, ADC再照, 骨寡转移, 寡转移SBRT, 脊髓限量, 首程剂量, SBRT补量, 常规分割补量, 放射性骨坏死, reirradiation, re-irradiation, cumulative dose, salvage radiotherapy, 靶区教学, 教学版]
     related_skills: [head-neck-dvh-plan-review, adenoid-cystic-carcinoma-rt-targets, port-oral-postop]
 ---
 > **原创声明**：九院放疗中心原创框架，CC BY-NC-SA 4.0。引用：朱国培, 上海九院放疗中心. 头颈肿瘤放疗靶区勾画 Skill 系列 [OL]. GitHub: antica1, 2026.
@@ -73,6 +73,11 @@ metadata:
 | 26 | **R0 判断条款**：术前影像/肿瘤边界/术中判断提示难以真正 R0 者，即使最终病理未明确报告切缘阳性，也可考虑术后再照（ReCOG 82%，EV4）——切缘(-)≠切净 | 挽救手术后病理未报切缘阳性，纠结是否术后再照时 |
 | 27 | **IO 顺序盲区**：先系统治疗还是先再照射**无随机数据**定序；非随机研究未见 re-RT+IO 新增安全性但前瞻性序贯数据缺乏——方案对比表须标注「顺序属 MDT 个体化决策，无 RCT 支持」 | 再照联合或序贯 IO 方案设计 |
 | 28 | **ReCOG 外推声明**：ReCOG 共识范围限 HNSCC（鼻咽癌与罕见组织学明确除外）；ACC/NPC 再照引用其阈值时系**框架外推**，证据等级下调一级解读 | 将 ReCOG 数字用于非 HNSCC 病例 |
+| 29 | **NPC 再程首选超分割**：65 Gy/54 次（1.2 Gy 每日两次，间隔 ≥6h）；机构不能做 BID 才退常规 60 Gy/27 次。两案肿瘤 EQD2₁₀ 几乎相同（60.7 vs 61.1 Gy），晚期 EQD2₃ 差 8 Gy（54.6 vs 62.7）——这是超分割降毒的真实机制 | 复发鼻咽癌再照 |
+| 30 | **再照期间暂停 PD-1（sandwich）**：末次 PD-1 后 2–4 周开始放疗，放疗期间停药，放疗结束后恢复维持；同期 PD-1 在大体积再照中 PFS 更差且淋巴细胞减少更重（回顾性，无 RCT，须标注） | 免疫治疗后行再程放疗 |
+| 31 | **NPC 首程预防规则不外推**：双侧岩尖/卵圆孔覆盖、全鼻咽黏膜入 CTV、CTVnd 上界锚定颈静脉孔、ENI、全斜坡——在再程一律作废；只覆盖复发灶与解剖连续通路 | 复发 NPC 靶区设计 |
+| 32 | **ADC 与再照的顺序**：MMAE 类抗 EGFR ADC（维贝柯妥塔单抗等）在体内是放射增敏剂——再照前停 2–4 周、结束后 2–4 周恢复；必须同期时按 SER 1.1–1.3 把可给物理剂量压缩 10–20%。铁律 30 的 PD-1 sandwich 数据**不外推到 ADC**；ADC+PD-1+再照三联无任何数据，不推荐 | 系统治疗（ADC/靶向偶联药）后拟再照、或计划放疗期间继续给药 |
+| 33 | **in-field 高剂量复发的 SBRT 三门全不过**：首程 ≥66–70 Gy 且间隔 ≤3 年时，连续 SBRT（需 ≤50 Gy）、Quad-Shot+IO（≤54 Gy 或间隔 >3 年）、Q3w 单次（≤66 Gy）三条准入全不满足——SBRT 只留给边缘复发（该点首程 ≤50 Gy）、<25 cm³ 小灶加量或姑息止血，T4/颅底根治走超分割。另：Quad-Shot 三程跨约 12 周，扣除再增殖后肿瘤生物学剂量远低于 44.4 Gy 的表面数字，其价值在免疫不在剂量，不能当根治平台 | 首程高剂量区内复发、被问「能不能 SBRT+PD-1」 |
 
 > ⚠️ 以上铁律即使正文未逐条提及也自动适用。
 
@@ -133,6 +138,8 @@ metadata:
 累积晚期 EQD2 50-60 Gy → 仅 Q3w 单次或常规分割
 累积晚期 EQD2 >60 Gy → 仅常规分割（且 ≤15 次）
 ```
+
+**分次大小是独立于总量的决定变量**：同一累积晚期预算下，分次越小能给的物理剂量与肿瘤等效剂量越高。预算 90 Gy₃（首程 70 Gy/33、间隔 2 年、修复 50%，残余 35.8 → 可用 54.2 Gy₃）时——1.2 Gy/次 → 64.5 Gy（肿瘤 EQD2₁₀ 60.2）；2 Gy → 54.2 Gy（54.2）；3.7 Gy → 40.4 Gy（46.1）；6 Gy → 30.1 Gy（40.1）；8 Gy → 24.6 Gy（36.9）。这就是复发再照首选超分割而非 SBRT 的定量理由：α/β 差距在 6–12 Gy 区间被放大得最厉害。完整预算表、各方案累积对照、Quad-Shot 真实剂量核算与 SBRT 三门对照见 `references/fraction-size-dose-budget.md`。算数一律用 Python 跑（BED=D(1+d/αβ)、EQD2=BED/(1+2/αβ)），不心算、不引用记忆里的数字。
 
 ---
 
@@ -383,7 +390,7 @@ OAR 限量口径 → 颅神经/颈动脉按 near-maximum（Dmax）而非体积�
 **Gan 其他要点**：
 - ACC 第三程：**不做同步细胞毒化疗**（无获益证据+毒性增加）；常规分割光子/质子 66–70 Gy/2 Gy，OAR 重叠区可降至 60 Gy
 - 质子降低积分剂量、对侧组织保护更好；但**质子后 ORN 报告率可能更高**（颅底+颅骨大范围受照时）——建议双计划对比选模态
-- 超分割（1.2 Gy/fx）在复发鼻咽癌有症状负担与生存获益证据（You, Lancet Oncol 2023），但 BID 依赖机构资源
+- 超分割（1.2 Gy/fx）在复发鼻咽癌有症状负担与生存获益证据：III 期 RCT 超分割 65 Gy/54 次 vs 常规 60 Gy/27 次，3 年 OS 74.6% vs 55.0%（You R, *Lancet* 2023;401:917-927, PMID 36842439）——详见 §6.10；BID 依赖机构资源
 - **不建议 SBRT/大分割**：大体积+多个关键 OAR
 - 脑干/脊髓限量神圣不可侵犯（sacrosanct）；其他 OAR 可按疗程间隔考虑组织恢复（但三位专家对恢复程度无共识）
 - CTV/PTV 边距尽量压缩以保护 OAR
@@ -456,6 +463,31 @@ OAR 限量口径 → 颅神经/颈动脉按 near-maximum（Dmax）而非体积�
 | Xu AJ, et al. Clin Transl Radiat Oncol 2020 | ≥3 程系列 | 32382663 |
 | Caspani F, et al. Head Neck 2025 | lenvatinib 再挑战真实世界 | 40033633 |
 
+### 6.10 复发鼻咽癌（NPC）——专用证据与方案
+
+> NPC 有专用国际共识，**不要拿 ReCOG 的 HNSCC 数字当主依据**（铁律 28）：Ng WT, et al. 复发 NPC IMRT 再照国际推荐（*Int J Radiat Oncol Biol Phys* 2021;110:682-695, PMID 33571626——患者选择/靶区/处方/限量）；潜在可切除者术后管理另见 Li JS, et al.（*Int J Radiat Oncol Biol Phys* 2024;120:1294-1306, PMID 39009321）。
+
+**剂量方案——唯一 III 期证据**
+
+| 方案 | 处方 | 3 年 OS | ≥3 级晚期毒性 | 5 级并发症 |
+|------|------|:--:|:--:|:--:|
+| 超分割（首选） | 65 Gy/54 次，1.2 Gy BID，间隔 ≥6h | **74.6%** | 34% | 7%（鼻出血） |
+| 常规分割 | 60 Gy/27 次（2.22 Gy/次） | 55.0% | 57% | 24%（鼻出血 16%、鼻咽坏死 3%、颞叶坏死 4%） |
+
+You R, et al. *Lancet* 2023;401(10380):917-927, PMID 36842439（144 例，HR for death 0.54）。解读要点：**两案肿瘤等效剂量相同、晚期组织剂量不同**——超分割肿瘤 EQD2₁₀ 60.7 Gy vs 常规 61.1 Gy，但晚期 EQD2₃ 54.6 vs 62.7 Gy。给临床解释剂量选择时讲这两个数，比只报 OS 更站得住。
+
+**准入与毒性**
+- 不可切除复发 T3-4 NPC 再照组鼻咽坏死 66.7%、≥3 级 41.7%，坏死为主要死因；同队列 PD-1+化疗组 3 年 OS 59.6% vs 再照 23.3%（Liu TX, *J Cancer* 2024;15:5506-5514, PMID 39308690）。回顾性、选择偏倚大，但足以说明 rT4 再照须严格筛人、坏死预防与监测写进方案。
+- 复发分期用 r 前缀（rT4N0M0）；间隔 2 年落在修复四档的 1–2 年（50%）与 >2 年（70%）交界，保守取 50%。
+
+**系统治疗与时序**
+- CSCO+ASCO 2026 联合指南（Jiang W, *J Clin Oncol* 2026, PMID 43008245）：化疗+PD-1 一线、维持至 2 年；选择性反应者可行局部巩固 IMRT；孤立局部区域复发可挽救手术或再程放疗——免疫有效后缩退的患者走「局部巩固」路径有指南依据。
+- 时序取 sandwich：初诊转移 NPC 化疗免疫后行局部放疗的 238 例分析中，放疗期间同期 PD-1 的 PFS 更差（加权 HR 3.19），放疗后 3 个月持续淋巴细胞减少提示不良（Wu L, *Oral Oncol* 2026;182:108164, PMID 42828792）。回顾性，标注无 RCT。
+
+**靶区**：见 `npc-rt-target-delineation` 复发再程节 + 本 skill `references/npc-reirradiation.md`。核心一句——首程的预防性规则全部作废，只照复发灶与解剖连续通路。
+
+**累积裁决的表述纪律**：NPC 首程肿瘤区已 70 Gy，颅底复发的肿瘤区累积晚期 EQD2 必然 >90 Gy；把总账数字当否决门槛是方法错误。裁决落在具体 OAR（脑干/视路/颞叶/颈动脉）的空间重叠 near-max（铁律 18/21/22）。
+
 ---
 
 ## 七、相关文档
@@ -465,6 +497,10 @@ OAR 限量口径 → 颅神经/颈动脉按 near-maximum（Dmax）而非体积�
 | `SBRT与常规分割混合方案累积BED计算手册.md` | BED 速算 + 三场景 + 裁决流程图 |
 | `IO免疫增敏_连续vs单次对比.md` | Quad-Shot vs Q3w 单次的免疫学比较 |
 | `病例验证_复发口底癌SBRT+IO增敏.md` | 完整病例验证 |
+| `assets/再程放疗累积剂量计算器_v1.1.xlsx` | 可交付 Excel 计算器：输入首程剂量/分次/间隔，自动出累积 EQD2、三道准入门判定、累积晚期档位、OAR 近最大累积求和、ICD 窗口、方案库 12 方案横向对比；生成脚本 `assets/build_reirradiation_calculator.py`（openpyxl，LibreOffice 可验证公式） |
+| `references/npc-reirradiation.md` | 复发鼻咽癌再照：EQD2 计算表、方案对比、靶区层级、文献与话术要点 |
+| `references/fraction-size-dose-budget.md` | 分次大小 vs 累积晚期预算表；Quad-Shot/常规/超分割/SBRT 累积对照与再增殖扣减 |
+| `references/particle-therapy-reirradiation.md` | 质子/重离子再照：先光子后粒子的判据、双计划选模、粒子证据与实施约束 |
 
 
 ---
