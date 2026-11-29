@@ -31,6 +31,12 @@ MAIN = r"D:\头颈肿瘤放疗靶区\主仓库\skills"
 REPO = r"D:\头颈肿瘤放疗靶区\主仓库"
 PROFILES_ROOT = r"C:\Users\antic\AppData\Local\hermes\profiles"
 
+# 本地专属附属文件（2026-11-29 指令：不入公开 skill 库，仅运行目录保留）
+# 运行目录有、主仓库/远端无 → 正常（ℹ 提示）；一旦被收编进主仓库 → ❌ 错误
+LOCAL_ONLY = {
+    "head-neck-dvh-plan-review/references/pymedphys-pr-workflow.md",
+}
+
 def discover_run_roots():
     """自动发现现存 profile（.deleted 下的跳过）；default 恒检查"""
     roots = [("default", r"C:\Users\antic\AppData\Local\hermes\skills")]
@@ -117,6 +123,10 @@ def main():
     for name in main_skills:
         tm = read(os.path.join(MAIN, name, "SKILL.md"))
         tmaux = aux_files(os.path.join(MAIN, name))
+        for _k in LOCAL_ONLY:
+            if _k.startswith(name + "/") and _k.split("/", 1)[1] in tmaux:
+                print(f"  ❌ {name}: 本地专属文件 {_k.split(chr(47), 1)[1]} 被收编进主仓库（2026-11-29 指令：仅存运行目录，不得入公开库）")
+                errors += 1
 
         # ② 逐个运行目录
         for tag, run_root in RUN_ROOTS:
@@ -134,9 +144,14 @@ def main():
                 chg = sum(1 for x in d if x.startswith(("+", "-")) and not x.startswith(("+++", "---")))
                 print(f"  ❌ {name} @ {tag}: 主仓库v{version(tm)} ≠ 运行目录v{version(tr)}（差异 {chg} 行）")
                 errors += 1
-            # 附属文件双向比对
-            raux = aux_files(rdir)
-            for f, content in tmaux.items():
+            # 附属文件双向比对（LOCAL_ONLY 除外：本地专属，不入公开库）
+            raux_all = aux_files(rdir)
+            raux = {k: v for k, v in raux_all.items() if f"{name}/{k}" not in LOCAL_ONLY}
+            tmaux_f = {k: v for k, v in tmaux.items() if f"{name}/{k}" not in LOCAL_ONLY}
+            for _k in sorted(LOCAL_ONLY):
+                if _k.startswith(name + "/") and _k.split("/", 1)[1] in raux_all:
+                    print(f"  ℹ {name} @ {tag}: {_k.split(chr(47), 1)[1]} 本地专属（2026-11-29 指令：不入公开库，仅运行目录保留）")
+            for f, content in tmaux_f.items():
                 if f not in raux:
                     print(f"  ⚠ {name} @ {tag}: 附属文件 {f} 运行目录缺失")
                     warnings += 1
