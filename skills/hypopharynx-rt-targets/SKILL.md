@@ -1,7 +1,7 @@
 ---
 name: hypopharynx-rt-targets
 description: "下咽癌放疗靶区勾画全流程——根治性RT与术后PORT自包含模块。Pyriform sinus/postcricoid/posterior pharyngeal wall subsites, RP+VI mandatory, RP upper border C1, level VI triggers, esophageal second primary ~30%, pharyngeal reconstruction (free jejunum/gastric pull-up), neoadjuvant de-escalation reference (dose > volume)."
-version: 1.0.1
+version: 1.1.0
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -114,6 +114,19 @@ metadata:
 | **FDG-PET** | 淋巴结、远处转移 | 最准确但**所有模态均漏掉黏膜浅表扩散** |
 | **内镜** | **黏膜表面范围** | **不可替代——是 GTV 定义的必要组成部分** |
 
+> **GTVnd 分区阈值（2025 国家癌症中心下咽癌指南——同一枚淋巴结三个分区三个阈值，满足其一即阳性）**：
+>
+> | 判定 | 阈值 | 理由 |
+> |------|------|------|
+> | 颈部其余分区短径 | **≥10 mm**（CT/MR 最大横断面最大短径） | 通用标准 |
+> | 咽后淋巴结 | **5～8 mm** | 该区正常淋巴结细小、位置深，等到 10mm 常已偏晚 |
+> | 颈上深（Ⅱ区） | **12～15 mm** | 该区反应性增生常见，按 10mm 判定假阳性偏多 |
+> | 中心坏死、周边环形强化 | 无论大小 | — |
+> | 同一高危区 3 个及以上融合成团 | 短径 ≥8 mm | — |
+> | 长/短径 ≤2（圆而非椭圆） | 无论大小 | 或细胞学证实阳性 |
+>
+> **定位与融合注意（同指南）**：仰卧头过伸、热塑面膜固定（不是头颈肩膜），固定前取下金属假牙/义齿；CT 与 MRI 融合即使用 MRI 模拟机图像也存在配准误差与变形——**不能用 CT 与 MRI 互相排除肿瘤侵犯范围**，治疗计划在 CT 上执行，勾画须参考 CT 上肿瘤位置。
+
 ### 2.2 GTV→CTV 外放（下咽）
 
 | 亚部位 | 外放 | 理由 |
@@ -125,7 +138,7 @@ metadata:
 
 > **DAHANCA 5mm 验证**（Hansen 2024）：5mm 是最低安全外放——但**不是所有亚部位都够**（环后 2-3cm，咽后壁 2-3cm）。
 
-> **2025 国家癌症中心指南（易俊林通信，下咽癌）**：考虑下咽癌黏膜下浸润特点，**GTVp 基础上建议外扩 1.2cm**，按解剖屏障（骨性结构、空腔、肌肉筋膜）修回——比 DAHANCA 5mm 更宽，作为下咽癌 CTV1 的基准外放。
+> **2025 国家癌症中心指南（NCC/T-RT 012-2025）**：原发肿瘤 CTV 需考虑下咽癌黏膜下浸润特点，**GTVp 外扩 1.5～2 cm**（喉癌为 1 cm，下咽宽一倍），按解剖屏障（骨性结构、含气空腔、肌肉筋膜）修回——修回依据是解剖，不是为把靶区做小。此为下咽癌 CTV1 的基准外放。〔2026-11 核对：早期版本此处误录为 1.2cm，与本节表格及指南原文均不符，已更正；中华医学会头颈放疗指南同向——CTVp 各方向 10~15mm，下咽侵犯咽后壁时黏膜面上下 15~20mm〕
 
 ### 2.3 PTV 外扩（2025 国家癌症中心指南）
 
@@ -315,7 +328,7 @@ CTV-54（预防）：
 |---------|------|------|
 | **GTV-P** | 影像（CT+MRI+PET 融合）+ **内镜所见**原发灶 | 70 Gy/35 fx |
 | **GTV-N** | 阳性淋巴结 | 70 Gy/35 fx |
-| **CTV-H** | GTV-P + 5-10 mm（按亚部位；下咽基准 1.2cm） | 63 Gy/35 fx |
+| CTV-H | GTV-P + **1.5-2 cm**（下咽基准——黏膜下浸润，按解剖屏障修回） | 63 Gy/35 fx |
 | **CTV-I** | ENI——按亚部位和 N 分期 | 56 Gy/35 fx |
 | **CTV-L** | 低危预防区（对侧颈预防等） | 50.4-54 Gy/28-30 fx |
 
