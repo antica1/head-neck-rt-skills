@@ -1,7 +1,7 @@
 ---
 name: orbital-tumor-rt-targets
 description: "眼眶肿瘤放疗靶区勾画——间室放疗(门+隔壁比喻)、眼前庭共管。Orbital RT — compartment irradiation, lacrimal apparatus, orbital apex."
-version: 1.1.1
+version: 1.1.2
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -213,7 +213,8 @@ The assessment of orbital invasion severity differs fundamentally between specia
 
 | Tumor Type | GTV → CTV Expansion | Special Considerations |
 |-----------|---------------------|----------------------|
-| **ACC (post-op)** | GTV-TB + 10-15 mm (along nerve pathways if PNI+) + 5-8 mm elsewhere | Follow V1/V2 branches to cavernous sinus if PNI present (see ACC skill) |
+| **ACC (post-op, 非泪腺)** | GTV-TB + 10-15 mm (along nerve pathways if PNI+) + 5-8 mm elsewhere | Follow V1/V2 branches to cavernous sinus if PNI present (see ACC skill) |
+| **泪腺 ACC (post-op)** | **瘤床 + 1 cm**（不采用 ≤0.5 cm）；神经径路（V1→眶上裂→海绵窦）仍 10-15 mm | PMID 43041427：瘤床+0.5 cm+≤54 Gy 组 10/15 年 LRFS 40.5%，瘤床+1 cm+60-80 Gy 组 90.5%（97 例回顾性；**外扩与剂量、年代完全共线**，作者要求谨慎解读——只作下限依据，不作因果结论） |
 | **Meningioma (definitive/post-op)** | GTV + 5-10 mm (bone invasion → include hyperostotic bone) | Include dural tail if present on MRI |
 | **Sarcoma (post-op)** | GTV-TB + 15-20 mm (wide microscopic spread) | Post-operative CTV must include all surgical planes |
 | **Orbital invasion from NPC/sinonasal** | GTV + 5-10 mm | Often requires combined orbit + primary site plan |
@@ -530,11 +531,14 @@ Before finalizing any orbital CTV, verify the following on **all three planes**:
 |-----------|------|---------------|
 | **ACC (R0 post-op)** | 60 Gy | 30 fx |
 | **ACC (R1/R2, PNI+)** | 66 Gy | 33 fx |
+| **泪腺 ACC（术后剂量下限）** | **≥60 Gy；≤54 Gy 禁用**（不常规加至 70-80 Gy） | 30 fx |
 | **Sarcoma (R0)** | 60-66 Gy | 30-33 fx |
 | **Sarcoma (R1)** | 66-70 Gy | 33-35 fx |
 | **Meningioma (WHO I, definitive)** | 50.4-54 Gy | 28-30 fx |
 | **Meningioma (WHO II-III)** | 59.4-60 Gy | 30-33 fx |
 | **NPC orbital invasion** | 66-70 Gy | 33-35 fx |
+
+> **泪腺 ACC 剂量下限依据（PMID 43041427，Front Oncol 2026，97 例回顾性）**：≤0.5 cm 外扩+≤54 Gy 组 10/15 年 LRFS 40.5%，1 cm 外扩+60-80 Gy 组 90.5%（P<0.001）。1 cm 组内 60 Gy（n=42）与 76 Gy（n=28）未显示差异——**不支持常规处方 70-80 Gy**；R1/R2 与 PNI 的 66 Gy 分层维持不变。
 
 ### 3.3 Benign / SBRT Indications
 
@@ -561,6 +565,8 @@ Before finalizing any orbital CTV, verify the following on **all three planes**:
 | **Macula** | Dmax < 40 Gy | — | — | 🟡 Important |
 | **Lacrimal gland** | Dmean < 25 Gy | — | — | 🟡 Important |
 | **Whole orbit (cumulative)** | < 36 Gy | — | — | 🟡 (prevent ischemic retinopathy/glaucoma) |
+
+> **宽外扩的代价要写进知情同意（PMID 43041427）**：1 cm 外扩组 5 年放射性视网膜病变 **43.6%** vs 窄外扩组 25.1%（P=0.057，未达统计学显著，属趋势）；最佳矫正视力 20/20-20/40 保留率 35.1%。局部控制的收益是以视网膜风险为代价换来的——retina Dmax<45 Gy、macula Dmax<40 Gy 约束不变，且放疗全程眼科共管（§8.4）不可省。
 
 ### 4.2 Risk-Adjusted Constraint Tightening
 
@@ -604,6 +610,8 @@ Orbital tumor requiring RT
              ├─ Tumor ≤ 3 cm, well-defined → I-125 seed implant
              └─ Tumor > 3 cm, diffuse → Proton / Carbon ion
 ```
+
+> **「粒子优先」的边界（本 Skill 自有条款，不是任何外部指南的原文）**：出处是本节决策树 + §7 第 6 条（SPHIC 2022 回顾性）+ §10.3 荷兰国家质子数据，以及 2026-08-14 本中心病例讨论沉淀的「泪腺 ACC 肿瘤贴视神经、质子 Bragg 峰可显著降视神经剂量」。其性质是 **OAR 剂量学偏好，不是生存偏好**：口咽癌 IMPT vs IMRT 的汇总分析（两项 III 期随机试验 + 1 项匹配队列，PMID 42901049，ESMO Open 2026;11:108602）疾病控制与生存均无差异（LRR HR 1.37、PFS 0.90、OS 0.79，均不显著），获益集中在急性毒性（3 级吞咽困难 24% vs 40.9%、3 级口干 19.9% vs 32.5%）。因此「preferred」只表示：**≥60 Gy 且 OAR 难以达标时优先评估粒子**；不得向患者表述为粒子能提高治愈率。
 
 ### I-125 Seed Implantation Specifics
 
@@ -948,8 +956,9 @@ To facilitate MDT decision-making, the following semi-quantitative framework can
 | Pal SS et al. (Indian J Ophthalmol) | 2025 | Major review: RT improves local control in all stages of lacrimal gland ACC |
 | Esmaeli B et al. (Br J Ophthalmol) | 2026 | Disease-specific survival improving with modern RT (IMRT/proton/CIRT) |
 | Ther Adv Med Oncol | 2026 | RT role in multidisciplinary ACC treatment is expanding |
+| **Zhao SX et al. (Front Oncol)** | **2026** | **97 例保眼术后：瘤床+1 cm+60 Gy 组 10/15 年 LRFS 90.5%，≤0.5 cm+≤54 Gy 组 40.5%（P<0.001）；R2 HR 4.16、外扩≤0.5 cm HR 4.06、筛状型 HR 0.26；5 年视网膜病变 43.6% vs 25.1%（PMID 43041427） |
 
-**Skill integration**: Confirms our approach of aggressive post-operative RT (66 Gy/33 fx) for lacrimal gland ACC with PNI. The growing evidence for proton/CIRT for orbital ACC supports Section 5's technology selection tree.
+**Skill integration**: 为 §2.2 泪腺 ACC「瘤床 + 1 cm」与 §3.2「≥60 Gy、禁用 ≤54 Gy」提供结局依据；R2 HR 4.16 支持「切缘阳性/不易切净区加量」，筛状型 HR 0.26 支持按亚型分层（实体型更需足量、不得降量）。**解读限制必须随文携带**：外扩与剂量、治疗年代（3DCRT→IMRT）完全共线，回顾性非随机，作者原文即要求谨慎解读——只作**下限依据**。DMFS 组间无差异、远处转移仍是主要失败模式，说明局部加量不能替代系统治疗与随访。该研究全程光子（3DCRT/IMRT），**不构成粒子优先的证据**；粒子偏好仍限于 §5 的 OAR 剂量学理由。
 
 ### 10.3 Ocular Proton Therapy — Evidence Base Maturing
 

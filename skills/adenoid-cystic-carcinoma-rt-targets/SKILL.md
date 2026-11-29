@@ -1,7 +1,7 @@
 ---
 name: adenoid-cystic-carcinoma-rt-targets
 description: "腺样囊性癌ACC术后放疗靶区勾画——面神经径路/颅底孔道、PNI追踪。Postoperative RT for adenoid cystic carcinoma — nerve pathway coverage, skull base foramen."
-version: 1.9.1
+version: 1.9.2
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -70,6 +70,7 @@ metadata:
 | 16 | **影像阴性不豁免径路**：翼腭窝残余（V2 主干径路）时圆孔/海绵窦影像阴性**不可**作为停照理由——跳跃性 PNI 下影像阴性 NPV 有限；照到海绵窦下缘即止（保 III/IV/V1/VI），病理回报 V2 神经内侵犯再升 Tier 1 全窦 60 Gy | 翼腭窝/上颌神经残余病例的径路终点判定 |
 | 17 | **术前感觉症状按 Tier 1 准备**：术前已有麻木/疼痛（感觉神经症状）+ 术中所见神经粘连 → 先按 Tier 1 出方案（全海绵窦至 Meckel 腔 60 Gy），不等病理；病理回报仅"小神经分支神经周侵犯"才可退到窦下缘 56 Gy。理由：症状是神经事件的临床表现，其预测力不弱于病理报告一句"见神经侵犯"，而病理取材存在抽样误差 | 腮腺/颌面部 ACC 伴术前感觉症状 |
 | 18 | **症状分布定分支，"脸麻"不足以定位**：勾画前先问清麻木/疼痛的解剖分布，分布不同则靶区形态与颅底终点完全不同（对照 §1.3B 表）。未问清就出方案 → 大概率照错分支 | 所有伴感觉症状的头颈 ACC |
+| 19 | **泪腺 ACC 独立口径（PMID 43041427）**：术后 CTV = **瘤床 + 1 cm**（不用 ≤0.5 cm），剂量 **≥60 Gy、禁用 ≤54 Gy**，R1/R2 仍 66 Gy；筛状亚型局部控制优于实体型（HR 0.26）→ 实体型不得降量；1 cm 外扩 5 年视网膜病变 43.6%（窄外扩 25.1%）→ 知情同意与眼科共管必谈 | 泪腺/眶部 ACC 术后放疗 |
 
 > ⚠️ 以上铁律即使正文未逐条提及也自动适用。
 

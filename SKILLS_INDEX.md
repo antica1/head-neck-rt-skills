@@ -27,10 +27,10 @@ head-neck-rt-skills/
     ├── hypopharynx-rt-targets/     # 下咽癌全流程（根治+PORT，406 行）——梨状窝/环后/咽后壁、RP上界C1、VI触发
     │   （2026-08-16 重构：原 laryngeal-hypopharyngeal-rt-targets + larynx-hypopharynx-postop + larynx-hypopharynx-definitive 三合一 → 精简为 2 个按部位模块）
     │
-    ├── adenoid-cystic-carcinoma-rt-targets/    # ACC 腺样囊性癌（478 行）
+    ├── adenoid-cystic-carcinoma-rt-targets/    # ACC 腺样囊性癌（537 行）
     ├── hncup-rt-targets/            # 原发不明转移癌（541 行）
     ├── npc-rt-target-delineation/   # NPC 鼻咽癌（497 行）
-    ├── orbital-tumor-rt-targets/    # 眼眶肿瘤-实体瘤（1001 行；淋巴瘤见 head-neck-lymphoma-rt-targets §九）
+    ├── orbital-tumor-rt-targets/    # 眼眶肿瘤-实体瘤（1011 行；淋巴瘤见 head-neck-lymphoma-rt-targets §九）
     ├── sinonasal-rt-targets/        # 鼻腔鼻窦癌（577 行）
     ├── salivary-gland-rt-targets/   # 唾液腺癌（831 行）
     ├── reirradiation-plan-recommend/     # 再程放疗（289 行）
@@ -84,10 +84,10 @@ head-neck-rt-skills/
 | oropharynx-definitive-rt | oropharynx-definitive-rt | 329 | 1.1.1 |
 | larynx-rt-targets | larynx-rt-targets | 441 | 1.0.1 |
 | hypopharynx-rt-targets | hypopharynx-rt-targets | 432 | 1.0.1 |
-| adenoid-cystic-carcinoma-rt-targets | adenoid-cystic-carcinoma-rt-targets | 494 | 1.8.1 |
+| adenoid-cystic-carcinoma-rt-targets | adenoid-cystic-carcinoma-rt-targets | 537 | 1.9.2 |
 | hncup-rt-targets | hncup-rt-targets | 542 | 1.1.1 |
 | npc-rt-target-delineation | npc-rt-target-delineation | 496 | 1.3.0 |
-| orbital-tumor-rt-targets | orbital-tumor-rt-targets | 1002 | 1.1.1 |
+| orbital-tumor-rt-targets | orbital-tumor-rt-targets | 1011 | 1.1.2 |
 | sinonasal-rt-targets | sinonasal-rt-targets | 587 | 1.5.2 |
 | salivary-gland-rt-targets | salivary-gland-rt-targets | 829 | 1.3.0 |
 | head-neck-lymphoma-rt-targets | head-neck-lymphoma-rt-targets | 952 | 1.2.1 |
@@ -131,7 +131,7 @@ head-neck-rt-skills/
 | orbital-tumor-rt-targets | ✅ 12 条 | 眼眶铁律 |
 | head-neck-dvh-plan-review | ✅ 8 条 | DVH 审核铁律 |
 | head-neck-sarcoma-rt-targets | ✅ 12 条 | 头颈肉瘤铁律（软组织+骨） |
-| adenoid-cystic-carcinoma-rt-targets | ✅ 15 条 | ACC 三级神经径路铁律（2026-09-13 补） |
+| adenoid-cystic-carcinoma-rt-targets | ✅ 19 条 | ACC 三级神经径路铁律（2026-09-13 补）+ 泪腺 ACC 独立口径（2026-11-29 补，PMID 43041427） |
 | hncup-rt-targets | ✅ 13 条 | HNCUP 诊断门槛/选择性黏膜/逆流铁律（2026-09-13 补） |
 | sinonasal-rt-targets | ✅ 15 条 | 鼻腔鼻窦铁律（2026-09-13 补） |
 | salivary-gland-rt-targets | ✅ 15 条 | 唾液腺铁律（2026-09-13 补） |
