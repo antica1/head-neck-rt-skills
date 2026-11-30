@@ -1,7 +1,7 @@
 ---
 name: npc-rt-target-delineation
 description: "鼻咽癌NPC放疗靶区勾画——颅底孔道、海绵窦、逐级CTV构建。Lancet 2025 & IG-2024。Precision NPC target volume delineation — skull base foramina, cavernous sinus, stepwise CTV."
-version: 1.3.1
+version: 1.3.2
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -271,6 +271,8 @@ metadata:
 | **Vb 区** | 标准 | Lancet：扩大 | NPC 需覆盖 |
 | **RP 内侧组** | 以前全包 | **仅受累时覆盖** | Mao et al. III 期 RCT 证据 |
 
+> **颈淋巴结判定补充（2026-11-29）**：采用 Node-RADS≥4 判阳性（敏感度 96%、特异度 98.9%），优于单纯短径判读（PMID 42268307）。
+
 ### 4.2 RP 淋巴结
 
 | 分组 | 覆盖规则 |
@@ -286,6 +288,8 @@ metadata:
 | No LN+ | IV/Vb 不覆盖 |
 | Ib LN+ / 颌下腺受累 / 口腔/前鼻腔原发 | 同侧 Ib |
 | 所有 NPC | 双侧 II/III/Va + 双侧 RP 外侧 |
+
+> **颈预防剂量（2026-11-29）**：45 Gy（EQD2）真实世界队列 5 年区域控制 97.3%、孤立失败 0.7%（PMID 42790787）——可作 45 Gy 预防量的下限依据。
 
 ---
 
@@ -414,6 +418,14 @@ metadata:
 > - CTVn_Mid（60 Gy, 仅ENE+时）：GTVn + 3-5 mm，**必须包全诱导化疗前的所有 ENE范围**（"软后硬前"原则）
 > - II区 ENE(+) → 考虑同侧 Ib 区预防照射
 > - 如影像学高度怀疑 ENE 但病理尚未确认→按 ENE(+) 勾画，MRI 比 CT 更可靠
+
+### 8.7 CSCO-ASCO ⅠB–Ⅲ期指南更新（2026-11-29 补）
+
+| 维度 | 要点 |
+|:--|:----|
+| 诱导后处理 | 可按化疗反应**适应性缩靶**，非固定剂量照完 |
+| 勾画影像 | **MRI 为核心**影像，CT 作补充 |
+| 依据 | CSCO-ASCO ⅠB–Ⅲ期鼻咽癌治疗指南更新（PMID 43008242） |
 
 ---
 

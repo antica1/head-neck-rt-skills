@@ -1,7 +1,7 @@
 ---
 name: hypopharynx-rt-targets
 description: "下咽癌放疗靶区勾画全流程——根治性RT与术后PORT自包含模块。Pyriform sinus/postcricoid/posterior pharyngeal wall subsites, RP+VI mandatory, RP upper border C1, level VI triggers, esophageal second primary ~30%, pharyngeal reconstruction (free jejunum/gastric pull-up), neoadjuvant de-escalation reference (dose > volume)."
-version: 1.1.0
+version: 1.1.1
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -149,6 +149,8 @@ metadata:
 ---
 
 ## 三、根治性 RT——按亚部位
+
+> 保喉指征参考：IC-CCRT 后 5 年带喉生存 49.9%，T4b 仅 25.2%（T1-3 为 69.9%）（PMID 42662774）——T4b 保喉指征从严。
 
 ### 3.1 梨状窝癌
 
@@ -369,6 +371,7 @@ CTV-54（预防）：
 | **理由** | **RP+Ⅵ 基线风险太高，不能缩野** |
 | **根治性降级** | 仅影像 CR 且病理确认（未手术则不可信）→ 才可考虑 60 Gy 下限 |
 | **PORT 降级** | pCR+切缘≥5mm+RP 影像阴性→可考虑 CTV-60→54 |
+| **诱导化疗+免疫保喉证据** | 特瑞普利单抗联合 TPF 诱导Ⅱ期（n=29）：喉保率 86.2%，3 年 PFS 64%、OS 76.3%（PMID 42765138） |
 
 > 喉癌的降级策略（降范围 > 降剂量）见 `larynx-rt-targets`——**两部位降级优先级相反，切勿混用**。
 

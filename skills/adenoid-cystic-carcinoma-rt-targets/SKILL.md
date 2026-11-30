@@ -1,7 +1,7 @@
 ---
 name: adenoid-cystic-carcinoma-rt-targets
 description: "腺样囊性癌ACC术后放疗靶区勾画——面神经径路/颅底孔道、PNI追踪。Postoperative RT for adenoid cystic carcinoma — nerve pathway coverage, skull base foramen."
-version: 1.9.2
+version: 1.9.3
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -339,6 +339,8 @@ ACC Post-Op Neck Irradiation Decision
 | **Neural pathway prophylaxis (Tier 3)** | 50-54 Gy | 1.67-1.8 Gy × 30 fx | Prophylactic along nerve |
 | **Neck prophylaxis (if indicated)** | 50-54 Gy | 1.67-1.8 Gy × 30 fx | Prophylactic neck |
 
+> **PORT 适应证的外部证据（2026-11-29 补）**：NCDB 2384 例大涎腺 ACC，术后放疗改善 OS（HR 0.76），获益及于 pT1-2N0 与切缘阴性者（PMID 42567078）。
+
 ### 3.2 骨寡转移 SBRT 剂量（2026-08 飞书经验，窦圣金）
 
 > 转移性 ACC 单发骨寡转移（oligometastasis）——SBRT 根治性局部处理。BED₁₀ 目标 ≥48-60 Gy。
@@ -496,6 +498,8 @@ Since ACC RT often extends to the skull base and cavernous sinus, special attent
 | **CAP** | 顺铂 50-80 mg/m² d1 + 多柔比星 40-60 mg/m² d1 + 环磷酰胺 400-600 mg/m² d1，q3-4w |
 | **适应证** | 快速生长、症状明显、不可切除、复发、远处转移的 ACC |
 | **同步 CRT** | 术后同步 CRT 可能提高局控率——但缺乏大样本 RCT |
+
+> **不作常规（2026-11-29 补）**：术后放化疗对比放疗的 meta（8 项）显示加化疗不改善 OS/DFS（HR≈1，PMID 42945915）——化疗不作常规，仅按 Section 5.6 适应证使用。
 
 ---
 

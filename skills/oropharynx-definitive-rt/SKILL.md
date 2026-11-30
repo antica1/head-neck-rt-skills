@@ -1,7 +1,7 @@
 ---
 name: oropharynx-definitive-rt
 description: "Oropharynx definitive (non-surgical) radiotherapy — GTV-based target delineation, SIB dosing, post-induction chemotherapy GTV management, HPV+ de-escalation, OAR constraints, and neck management for radical RT."
-version: 1.1.1
+version: 1.1.2
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -230,6 +230,8 @@ metadata:
 
 > 注：Ib 触发条件与九院"Ib 能少照就少照"原则一致——仅明确触发才纳入，不常规预防。
 
+> 预防量降档参考：290 例（口咽/下咽/喉）根治性放疗采用 ENI ≤40 Gy，2 年区域控制 91.2%，ENI 野内区域复发罕见（PMID 42965853）——回顾性证据，仅作预防量降档讨论的参考，不改现行处方。
+
 ### 4.2 与术后 PORT 的颈部覆盖差异
 
 | | 术后 PORT | 根治性 RT |
@@ -290,6 +292,10 @@ metadata:
 | **卡铂+5-FU** | 二线 | 顺铂不耐受 |
 
 > HPV+ → 同步顺铂仍是标准。降级方案（放疗60Gy+顺铂减量）仅限临床研究。
+
+> 证据增量（2026-11）：RADIANCE 网络 meta（44 项试验）显示周剂量顺铂 OS 优于三周方案；尼妥珠单抗联合周顺铂有 OS 获益（PMID 42990661）。
+>
+> 顺铂禁忌备选：ARO 04-01 Ⅲ期（364 例）MMC/5-FU 联合超分次加速放疗 OS 不劣于顺铂组，远处转移控制略逊（25.9% vs 36.1%）（PMID 43044775）。
 
 ---
 

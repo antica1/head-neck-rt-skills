@@ -1,7 +1,7 @@
 ---
 name: reirradiation-plan-recommend
 description: "头颈癌再程放疗方案推荐——患者选择/灾难风险走廊/空间剂量累积/Quad-Shot/SBRT+IO/BED计算。Re-irradiation — patient selection, catastrophic risk corridor, spatial dose accumulation, Quad-Shot, SBRT+IO."
-version: 1.7.0
+version: 1.7.1
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -166,6 +166,10 @@ metadata:
 | 机制 | 每次低剂量 RT→周期性抗原释放；3 周间隙→正常组织修复 |
 | 局限性 | 单次 3.5 Gy 可能低于 ICD 最佳阈值（6-12 Gy） |
 | 正常组织 | 累积晚期 EQD2~18 Gy（3 周修复修正后） |
+
+### 质子再程Ⅱ期（外部口径参考）
+
+> 质子再程Ⅱ期：F-Re-RT 60–70 Gy，或 Quad-Shot 至 4 程共 59.2 Gy（PMID 42963935）——与本 skill 现行 3 程 44.4 Gy 口径不同，按病例与既往剂量选择。
 
 ### 免疫阈值概念
 
@@ -462,6 +466,7 @@ OAR 限量口径 → 颅神经/颈动脉按 near-maximum（Dmax）而非体积�
 | Appelt AL, et al. Radiother Oncol 2026;214:111313 | ESTRO 累积剂量技术共识 | 41318002 |
 | Xu AJ, et al. Clin Transl Radiat Oncol 2020 | ≥3 程系列 | 32382663 |
 | Caspani F, et al. Head Neck 2025 | lenvatinib 再挑战真实世界 | 40033633 |
+| 法国 SFRO Recommendations Commission | 再程治疗推荐（以脑与头颈肿瘤为主）——已入库，具体剂量与 OAR 口径待全文精读后补入本节 | 42777301 |
 
 ### 6.10 复发鼻咽癌（NPC）——专用证据与方案
 

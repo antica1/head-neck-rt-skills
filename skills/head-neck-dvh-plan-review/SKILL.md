@@ -1,7 +1,7 @@
 ---
 name: head-neck-dvh-plan-review
 description: "One-glance DVH plan acceptability assessment for HEAD & NECK radiotherapy — priority-graded OAR constraints (ideal/acceptable tiers), complete SBRT tables (1-15fx from Timmerman 2022), violation severity grading, trade-off decision rules, and actionable dual-report generation."
-version: 1.3.3
+version: 1.3.4
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -86,6 +86,10 @@ metadata:
 | **再程照射** | 有既往 RT 史 | **必须收紧** | 累积 BED<100 Gy₂ |
 | **脑干前表面** | 仅前缘受照（NPC 常见） | **放宽** | 55 Gy 可接受 |
 
+> **等效剂量换算的报告要求（2026-11-29 补）**：
+> - 换算必须写明所用模型与假设：不同从业者对同一病例的换算一致率仅 25.8%（PMID 42778491）——报告中不得只给换算后数值。
+> - 三种 EQD2 换算方法对同一计划给出不同 DVH（同一靶区可至 27/36/33.5 Gy 之差）（PMID 43063525）——跨研究比较物理限量不可直接平移。
+
 ### 第 2 步：靶区覆盖
 
 | 指标 | 理想 | 可接受 | 不达标 → |
@@ -116,6 +120,8 @@ metadata:
 | **4** | **咽缩肌** | ≤ 50 Gy（平均） | < 55 Gy | Dmean |
 | **4** | **下颌下腺** | ≤ 35 Gy（平均） | — | Dmean |
 | **4** | **环后咽/食管（野内）** | ≤ 45 Gy（平均） | < 55 Gy | Dmean |
+| **4** | **食管入口肌（EIM）** | ≤ 36 Gy（平均） | 放疗组压至 ~30 Gy | Dmean（低于胸廓入口的段落优先压量） |
+| **4** | **味蕾区黏膜（舌背/软腭）** | 累积 Dmean ≤ 20 Gy（折点） | — | Dmean |
 | **4** | **垂体/下丘脑** | ≤ 60 Gy | < 65 Gy | D0.03cc |
 | **4** | **甲状腺** | V30 < 70% | V50 > 10 cm³ | V30/V50 |
 | **4** | **颈动脉** | Dmax < 50 Gy | — | Dmax（全喉切除后尤严） |
@@ -126,6 +132,8 @@ metadata:
 > - **晶体**——Henk 1993（PMID 8478231，40 例眶内肿瘤实测）：晶体生发区 **≤5 Gy 无晶体混浊**，≥16.5 Gy 几乎全部出现视力损伤，TD50≈15 Gy；而 ICRP 可检出混浊阈值仅约 0.5 Gy（Grosinger 2026, PMID 42382431）——**10 Gy 是规划目标不是生物学阈值**，眼眶/鼻窦/鼻咽贴野病例能低则低，术后晶体受量逐年随访。
 > - **喉（未受累）**——QUANTEC（Rancati 2010, PMID 20171520）：**Dmean ≤44 Gy、V50 ≤27%** 时 1 年 ≥2 级喉水肿 <20%（44-57 Gy 组 45%、>57 Gy 组 >80%）；非受累喉整体 Dmean 宜 40-45 Gy、Dmax <63-66 Gy。喉原发肿瘤大部在 PTV 内时按声门型喉行评估，未受累侧按本行。
 > - **腮腺两行（2026-11-02 补）**——26/30 Gy 是**院内 IMRT 协议规划目标**，**不是 QUANTEC 数值**，两套口径须分开标注来源。QUANTEC 唾液腺篇（Deasy 2010, PMID 20171519, IJROBP 76(3 Suppl):S58-63）的正式规则是**成对腺体**：至少一侧腮腺 Dmean <20 Gy，或双侧均 <25 Gy（重度长期口干=唾液功能<基线 25%，通常可避免）。单侧阈值不能替代成对规则；代码化工具（pymedphys PR #2033）须实现成对判定并与院内目标并行报告。
+> - **食管入口肌（EIM，2026-11-29 补）**——软约束 OAR 行：放疗组 Dmean 29.8 Gy 的饲管率 22%，对照 36.1 Gy 组 57%（PMID 42726920）——低于胸廓入口的段落优先压量。
+> - **味蕾区黏膜（2026-11-29 补）**——味蕾区黏膜累积剂量与味觉障碍呈非线性，分段模型折点约 Dmean 20 Gy（32 例预研，PMID 43067921）——20 Gy 以上进入平台段，继续减量收益有限。
 
 ### 第 4 步：修正区
 
@@ -207,6 +215,7 @@ metadata:
 
 > 来源：Timmerman R. A Story of Hypofractionation and the Table on the Wall. IJROBP 2022;112(1):4-21.
 > **数值为体积最大限量（Gy），除非标注"平均"。SBRT 的 BED 公式在每次 >6 Gy 时失真。**
+> **SFRO 2025 正常组织限量共识（2026-11-29 补）**：给出再程、大分割与 SBRT 的统一 OAR 约束表并逐条标注证据来源（PMID 42566858）——常规分割以外的处方不得直接套用 QUANTEC，改引此表。
 
 ### 4.1 头颈核心 OAR — SBRT（1-5 次）
 
@@ -295,6 +304,7 @@ metadata:
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-11-29 | v1.3.4 | 文献补入 5 条：SFRO 2025 OAR 限量共识（PMID 42566858）、食管入口肌 EIM 软约束行（PMID 42726920）、味蕾区黏膜折点 20 Gy（PMID 43067921）、等效剂量换算须写明模型与假设及三种 EQD2 不可平移（PMID 42778491、43063525） |
 | 2026-11-02 | v1.3.3 | 腮腺约束口径澄清——26/30 Gy 标注为院内 IMRT 协议目标（非 QUANTEC），补 QUANTEC 成对腺体规则（单侧<20 Gy 或双侧<25 Gy，Deasy 2010 PMID 20171519）；源于 pymedphys PR #2033 评审 |
 | 2026-10-13 | v1.3.2 | 新增软约束两行——**晶体**（≤5 Gy / <10 Gy，Henk 1993 PMID 8478231）与**喉未受累**（Dmean ≤40 / <44 Gy、V50≤27%，QUANTEC PMID 20171520）；来源经 PubMed 核实并入参考文献 |
 

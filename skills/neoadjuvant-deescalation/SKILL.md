@@ -1,7 +1,7 @@
 ---
 name: neoadjuvant-deescalation
 description: "Radiotherapy de-escalation after neoadjuvant chemo-immunotherapy — applies to BOTH postoperative PORT (oral cavity + oropharynx) and definitive RT (oropharynx). pCR/MPR/non-MPR stratified decision-making, surgical de-escalation modifiers, SBRT boost strategy, immune cell pool preservation, and OAR comparison across response grades."
-version: 2.0.3
+version: 2.0.4
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -197,6 +197,8 @@ MPR A 型 + 切缘中重度异型增生同时存在时的执行细则：
 
 > 放疗医生必须问外科：① 按治疗前 MRI 切还是治疗后 MRI 切？② 哪些受累结构被保留？③ 保留区有无冰冻切缘？
 
+> 反应适应手术（RAS）：新辅免疫后 EFS 83.3% 与基线手术组 82% 相当，pCR 41.7% vs 19.8%（PMID 42585750）——支持降级探索，尚未替代标准手术。
+
 ---
 
 ## 二、根治性 RT 降级（路径 B）——免疫细胞池保护视角
@@ -221,6 +223,8 @@ MPR A 型 + 切缘中重度异型增生同时存在时的执行细则：
 | ★★ | HPV+, 不吸烟, T2-3N2b, 诱导化疗 PR | 选择性淋巴区 + 60Gy/30F | 30-40% |
 | ★ | HPV+, 吸烟>10包年, T3N2c | 不缩野 + 60Gy/30F（启用 FFF/骨髓保护替代） | 15-20% |
 | ☆ | HPV−, 任何分期 | **不建议降级** — 标准 70Gy/35F | 0% |
+
+> HPV− 降级的例外证据：达深度缓解（退缩 ≥50%）者 66 Gy 免 ENI，2 年 PFS 69%，黏膜炎 74% vs 94%、口干 37% vs 63%（PMID 42225195）——非随机证据，降级仍限研究背景。
 
 ### 2.3 第三分层（HPV+/吸烟>10包年/T3N2c）不建议缩野的理由
 
@@ -275,7 +279,10 @@ NACI 的 pCR 率约 20-55%，仍有 20-40% 非响应者。伴下颌骨侵及的 
 |------|------|------|
 | Leidner 2021 | Nivolumab + SBRT 24-40Gy/3-5f 新辅助 | MPR 86%, **pCR 67%**; HPV+ pCR 90% |
 | 中国多中心 2023-26 | NACI（PD-1+化疗） | MPR 30-80%, pCR 20-55% |
+| 纳武利尤单抗+卡铂/紫杉醇 Ⅱ期（n=34） | 新辅助免疫联合化疗 | MPR 73%、pCR 45%、3 年 OS 83%（PMID 41385730）——免疫联合化疗的新辅组合数据 |
 | KEYNOTE-689 | 围手术期 Pembrolizumab（2 周期新辅助＋15 周期辅助，辅助段与放疗±顺铂同期） | EFS HR 0.66-0.73；**入组为可切除 III–IVA 期、PD-L1 CPS ≥1** —— IVB 期（如 pN3b：多枚淋巴结含 ENE）**不在其列**，该人群用 PD-1 维持属超说明书／研究背景，须知情告知 |
+
+> **免疫时序**：转移性鼻咽癌放疗期同步 PD-1 较序贯更差（加权 HR 3.19），夹心策略 PFS 最优（HR 0.25）（PMID 42828792）——放疗与免疫的时序须避免同期叠加。
 
 ### 3.4 SBRT 增强→PORT 降级→功能保留链
 
@@ -305,6 +312,7 @@ NACI + SBRT → pCR/MPR ↑ (目标>60-80%)
 |------|:----:|---------|
 | 2026-10-12 | v2.0.2 | 2026-10-12 朱国培批复：新增 §1.4B MPR 与切缘异型增生两线并行细则（范围线/剂量线/加量线/化疗线，异型增生不做同期化疗）；§1.6 评分表加注异型增生按切缘近/阳性计 −2 分且不阻止降范围 |
 | 2026-10-16 | v2.0.3 | 新增 §2.5 根治性放疗中断/放弃后的路径：未完成≠失败、疗效判定时点、续程窗口、挽救手术时机与切缘优先、术前敲定术后放疗意愿、再程累积 EQD2 |
+| 2026-11-29 | v2.0.4 | 纳入 4 条主任批准文献要点：免疫联合化疗新辅Ⅱ期（PMID 41385730）、HPV− 深度缓解 66 Gy 免 ENI（PMID 42225195）、反应适应手术 RAS（PMID 42585750）、放疗-免疫时序（PMID 42828792） |
 
 > ⚠️ **免责声明**：本方案由 AI 辅助生成，最终临床决策由经治医师负责。
 > 根治性 RT 降级（第二节）和 SBRT 增强（第三节）为前沿探索性内容——仅在临床研究背景下参考。

@@ -1,7 +1,7 @@
 ---
 name: larynx-rt-targets
 description: "喉癌放疗靶区勾画全流程——根治性RT（保声SIB）与术后PORT（Stoma全层）自包含模块。Glottic/supraglottic/subglottic/transglottic subsites, voice preservation for T1-T2 glottic, level VI mandatory for subglottic, anterior commissure full-thickness rule, cartilage invasion, stoma CTV, neoadjuvant de-escalation reference."
-version: 1.0.1
+version: 1.0.2
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -187,6 +187,7 @@ metadata:
 - 向下含气管上段 2-3 cm
 - **双侧 Ⅵ 区必照**——50-54 Gy
 - T4→上纵隔（胸骨切迹以下 2 cm）
+- **治疗决策（2026-11-29 补）**：T1-2 放（化）疗有效；T3-4 放疗局部复发率高、宜全喉（66 例多中心，PMID 42167037）
 
 ### 3.4 跨声门癌
 

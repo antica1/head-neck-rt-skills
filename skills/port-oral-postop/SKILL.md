@@ -1,7 +1,7 @@
 ---
 name: port-oral-postop
 description: "Self-contained oral cavity PORT module — surgical bed fusion, mandatory checklist, 8 oral subsites CTV, transit nodes (VIII/IX), RP decisions, floor-of-mouth rule (single midline structure), flap handling, neck management, margins, PNI, dose strategy, OSF/betel-quid special management, 9-step method, and evidence base."
-version: 1.6.3
+version: 1.6.4
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -643,6 +643,10 @@ CTV = "重建术前 GTV-P + 1 cm" 与 "手术缺损区/皮瓣 + 0.5 cm" 的**复
 
 > **分次写法（与规范铁律 5 对齐）**：54 Gy = 27 fx、60 Gy = 30 fx，均 2.0 Gy/fx。术后不做 SIB 的标准实施——大野（术床 + 预防区同野）54 Gy/27 fx → 缩野只加术床 6 Gy/3 fx → 术床累积 60 Gy/30 fx，全程改一次计划；需加量至 66 Gy 时再缩野 +3 fx。
 
+> **PORT 时机**：应于术后 42 天内启动；每延迟 1 周，死亡风险增加 3.7%（NCDB 6079 例 pT4 喉癌，PMID 42765406）。
+
+> **吞咽保护计划技术**：吞咽优化 VMAT（DO-VMAT）可降低 DARS 受照剂量，晚期吞咽障碍与胃管依赖显著减少而疗效不降（前瞻对照，PMID 43002986）。
+
 ---
 
 ## 八、术后靶区勾画——九步法
@@ -907,6 +911,7 @@ CTV = "重建术前 GTV-P + 1 cm" 与 "手术缺损区/皮瓣 + 0.5 cm" 的**复
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-11-29 | v1.6.4 | §七新增 PORT 时机（42 天内启动，PMID 42765406）与 DO-VMAT 吞咽保护计划技术（PMID 43002986）两条证据 |
 | 2026-11-18 | v1.6.3 | 参考文献补核实 PMID（Evans 40925473；Grégoire 换为已核实的 2003 颈部分区共识 14644481，替换未核实的 2013 行）；§9C.3 新增术后早期骨强化灶不自动提级与分支剂量 |
 | 2026-10-12 | v1.6.1 | 2026-10-12 朱国培批复：新增 §2.6B 腭部入靶总原则（硬腭/软腭非常规靶区，"能不照就不照"）；§五切缘表新增中重度异型增生行（按 R1 缩野加量 66 Gy，不升格同期化疗）；病例 4 加注 RP 指征源于咽侧壁受累 |
 

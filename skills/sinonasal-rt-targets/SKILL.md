@@ -1,7 +1,7 @@
 ---
 name: sinonasal-rt-targets
 description: "鼻腔鼻窦癌放疗靶区勾画——上颌窦/筛窦/鼻腔亚部位CTV、视路保护、诱导化疗后放疗、SNUC/嗅神经母细胞瘤特殊类型。Sinonasal carcinoma RT — maxillary/ethmoid/nasal CTV, optic pathway sparing, post-induction RT, SNUC/esthesioneuroblastoma."
-version: 1.5.2
+version: 1.5.3
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -257,6 +257,8 @@ N+ 患者颈部范围：
 
 > **眼眶侵犯的边界原则**：纸样板单独受侵 = 角膜缘。多壁/眶内 = 全眶。术前 MRI 冠状位是判断眼眶侵犯的最佳序列。
 
+> **亚临床浸润深度与外扩（2026-11-29 补）**：癌浸润深度每增加 1 mm，亚临床浸润几率下降 5.1%——ACC/神经周围侵犯阳性者外扩相应加大，ONB/ITAC 可取窄（PMID 42922403）。
+
 ### 5.4 鼻腔癌术后 CTV（按原发位置）
 
 | 原发位置 | CTV 范围 |
@@ -266,6 +268,8 @@ N+ 患者颈部范围：
 | **鼻腔顶/筛板** | 筛板全层+前颅底硬膜+额叶硬膜外 5 mm |
 | **鼻中隔** | 双侧鼻中隔全层+对侧鼻腔黏膜（距中线 >1 cm 才豁免对侧）|
 | **后鼻孔** | 鼻咽侧壁+咽隐窝+同侧 RP |
+
+> **鼻前庭癌按独立病种处理（2026-11-29 补）**：采用 New Rome 分期，引流区含面淋巴结与同侧 ⅠB（PMID 43039669）。
 
 ### 5.5 根治性 RT（不手术）靶区
 

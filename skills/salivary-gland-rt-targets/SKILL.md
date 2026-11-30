@@ -1,7 +1,7 @@
 ---
 name: salivary-gland-rt-targets
 description: "唾液腺癌放疗靶区勾画——术后PORT、淋巴上皮癌根治性CRT、腮腺/颌下腺/舌下腺CTV。Salivary gland carcinoma RT — PORT, lymphoepithelial carcinoma definitive CRT, parotid/submandibular/sublingual CTV."
-version: 1.4.1
+version: 1.4.2
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -499,6 +499,8 @@ metadata:
 | **高级别 + pN0** | 同侧 II+III | 同侧 Ib+II+III | 同侧 Ib+II+III |
 | **任何级别 + pN+** | 同侧 Ib+II+III+IV（涵盖手术已清扫站） | 同侧 Ib+II+III+IV+Va | 同侧+按部位 |
 
+> **低位颈可省略（2026-11-29 补）**：腮腺癌 PORT 中低位颈（III/IV）照射与生存无显著关联（40 例，中位随访 68.7 个月，PMID 42665395）——低位颈可考虑省略。
+
 ### 5.2 对侧颈部——何时需要
 
 > 腮腺和颌下腺是侧性器官——但高级别肿瘤可通过淋巴链逆流转移至对侧。**同侧负荷越重，对侧风险越高。**
@@ -615,6 +617,8 @@ metadata:
 | 3 年 LC（大唾液腺癌）| ~42%（不可手术） | **95.1%** | Zakeri 2021 |
 
 > **适应证**：① ACC 沿神经侵犯颅底/海绵窦 ② 年轻患者（减少继发肿瘤风险）③ 双侧颈部均需照射（保护对侧唾液腺）。
+
+> **疗效证据（2026-11-29 补）**：单侧头颈术后质子对比 IMRT 随机Ⅱ期，≥2 级黏膜炎 7.4% vs 22.7%（PMID 42690689）——质子优势在急性毒性而非疗效。
 
 ### 6.5 放射性粒子植入（I-125）
 

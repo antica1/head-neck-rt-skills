@@ -1,7 +1,7 @@
 ---
 name: port-oropharynx-postop
 description: "Self-contained oropharynx PORT module — surgical bed fusion, mandatory checklist, 4 oropharynx subsites CTV (tonsil, BOT, soft palate, pharyngeal wall), RP by pharyngeal-wall involvement, 1cm-from-midline threshold for contralateral neck, TORS specifics, neck management, margins, PNI, dose strategy, and evidence base."
-version: 1.0.3
+version: 1.0.4
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -193,11 +193,15 @@ metadata:
 
 > 完整对侧颈预防决策见 `对侧颈预防照射决策树.md`。
 
+> **ENI 减量的根治性对照（JCOG1208 前瞻，PMID 42365922）**：早期口咽癌根治 IMRT 70 Gy/35 fx 减量 ENI，省略区无孤立失败——属根治性放疗而非 PORT，须 p16/HPV 阳性严格选择。
+
 ---
 
 ## 四、切缘 + PNI + 剂量（与口腔癌 PORT 一致）
 
 **切缘**：≥5mm→0mm 外放/50-54Gy；1-4mm→+3-5mm/56-60Gy；R1→+5-10mm/60-66Gy；R2→+10-15mm/66-70Gy。
+
+**切缘判读按 HPV 分层（EHNS Delphi 共识，PMID 43068514）**：墨染即视为阳性；阳性切缘界值 HPV 阳性 3 mm、HPV 阴性 5 mm。
 
 **PNI**：镜下→沿神经至主要分支；知名神经→颅底孔道（CN IX→颈静脉孔，V3→卵圆孔）。
 
@@ -238,6 +242,7 @@ metadata:
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-11-29 | v1.0.4 | §三新增 ENI 减量根治性对照（JCOG1208，PMID 42365922）；§四新增切缘 HPV 分层判读（EHNS Delphi，PMID 43068514） |
 | 2026-11-18 | v1.0.3 | ESTRO 2025 补 PMID 40925473；§2.4 新增舌根分期口径两口径并列注 |
 | 2026-10-12 | v1.0.2 | 2026-10-12 朱国培批复：口咽双颈按距中线 1cm 阈值；RP 按咽侧壁受累分层（累壁→同侧必照；未累壁→同侧带及一点、对侧不照；双侧 RP 避免常规照射）；删除"RP必照/双侧必照"绝对表述 |
 
