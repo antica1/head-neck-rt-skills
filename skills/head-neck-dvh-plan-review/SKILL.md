@@ -1,7 +1,7 @@
 ---
 name: head-neck-dvh-plan-review
 description: "One-glance DVH plan acceptability assessment for HEAD & NECK radiotherapy — priority-graded OAR constraints (ideal/acceptable tiers), complete SBRT tables (1-15fx from Timmerman 2022), violation severity grading, trade-off decision rules, and actionable dual-report generation."
-version: 1.3.5
+version: 1.3.6
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -232,6 +232,7 @@ metadata:
 | **皮肤** | <10cc | 25.5 | 27.5 | 31 | 33 | 36.5 | 38.5 |
 
 > † 需避免环周照射。1fx 没有耳蜗体积限量，仅有点最大量。
+> **耳蜗 SBRT 双来源（2026-12-07 补）**：本表耳蜗行数值为 Timmerman 2022（1fx 9 / 3fx 14.4 / 5fx 22 Gy）；AAPM TG-101 表 III（PMID 20879569，听力损失终点，点最大=0.035 cc 及以下，已对全文核）为 1fx 9 / 3fx 17.1 / 5fx 25 Gy——1fx 两源一致，3、5fx 分别宽 2.7、3 Gy。计划取值按所引协议执行并在报告中注明口径；pymedphys 库曾拟按 TG-101 增行，2026-12-07 裁定撤回，TG-101 口径仅保留在本 skill。
 
 ### 4.2 头颈相关 OAR — SBRT 中高分割（8-15 次）
 
@@ -290,7 +291,7 @@ metadata:
 |------|------|
 | Timmerman R. A Story of Hypofractionation and the Table on the Wall. *IJROBP* 2022;112(1):4-21 | SBRT 约束金标准 |
 | QUANTEC papers. *IJROBP* 2010;76(3 Suppl) | 常规分割约束基础 |
-| AAPM TG-101. SBRT constraints. 2010 | SBRT 早期约束 |
+| Benedict SH, et al. Stereotactic body radiation therapy: the report of AAPM Task Group 101. *Med Phys* 2010;37(8):4078-4101 | SBRT 早期约束 — **PMID 20879569**；耳蜗 9/17.1/25 Gy 口径见 §4.1 注 |
 | UK SABR 2022. PMID:35272913 | SBRT 英国共识 |
 | H&N IMRT clinical protocol OAR priority table | 头颈 IMRT 优先级分层共识 |
 | Henk JM, Whitelocke RA, Warrington AP, Bessell EM. Radiation dose to the lens and cataract formation. *IJROBP* 1993;25(5):815-820 | **PMID 8478231** — 晶体 5 Gy 无改变 / TD50≈15 Gy |
@@ -308,6 +309,7 @@ metadata:
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-12-07 | v1.3.6 | §4.1 耳蜗 SBRT 双来源注：并列 AAPM TG-101 表 III（PMID 20879569，全文核）9/17.1/25 Gy 与表内 Timmerman 2022 9/14.4/22 Gy——1fx 一致、3/5fx 差 2.7/3 Gy，按所引协议取值并注明口径；pymedphys 增行 PR 撤回，TG-101 口径仅存本 skill |
 | 2026-12-03 | v1.3.5 | 脊髓证据行改准——45 Gy 是科室选择，QUANTEC §8 的 0.03%/0.2%/6%/50% 出自 Schultheiss 2008 **人**颈段脊髓模型（原写「大鼠/豚鼠外推」有误）；部分容积修正因子不得借用全脊髓 Dmax 风险数；视路行补 §8 原意与 PMID 20171514；参考文献补 4 条（20171517/18243570/20171516/20171514，卷期页经 esummary 核） |
 | 2026-11-29 | v1.3.4 | 文献补入 5 条：SFRO 2025 OAR 限量共识（PMID 42566858）、食管入口肌 EIM 软约束行（PMID 42726920）、味蕾区黏膜折点 20 Gy（PMID 43067921）、等效剂量换算须写明模型与假设及三种 EQD2 不可平移（PMID 42778491、43063525） |
 | 2026-11-02 | v1.3.3 | 腮腺约束口径澄清——26/30 Gy 标注为院内 IMRT 协议目标（非 QUANTEC），补 QUANTEC 成对腺体规则（单侧<20 Gy 或双侧<25 Gy，Deasy 2010 PMID 20171519）；源于 pymedphys PR #2033 评审 |
