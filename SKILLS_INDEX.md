@@ -15,7 +15,7 @@ head-neck-rt-skills/
 ├── SKILLS_INDEX.md                  # 本文件——完整索引
 └── skills/
     │
-    ├── neoadjuvant-deescalation/    # 化免新辅助降级（319 行）——被 11 个 Skill 引用
+    ├── neoadjuvant-deescalation/    # 化免新辅助降级（341 行）——被 11 个 Skill 引用
     │
     ├── oral-oropharynx-postop-rt-targets/  # ❌ 已删除（2026-08-14）——拆分为下方两个独立模块
     ├── port-oral-postop/                   # 口腔 PORT 自包含模块（921 行）——含口底铁律
@@ -27,19 +27,19 @@ head-neck-rt-skills/
     ├── hypopharynx-rt-targets/     # 下咽癌全流程（根治+PORT，406 行）——梨状窝/环后/咽后壁、RP上界C1、VI触发
     │   （2026-08-16 重构：原 laryngeal-hypopharyngeal-rt-targets + larynx-hypopharynx-postop + larynx-hypopharynx-definitive 三合一 → 精简为 2 个按部位模块）
     │
-    ├── adenoid-cystic-carcinoma-rt-targets/    # ACC 腺样囊性癌（542 行）
+    ├── adenoid-cystic-carcinoma-rt-targets/    # ACC 腺样囊性癌（544 行）
     ├── hncup-rt-targets/            # 原发不明转移癌（543 行）
     ├── npc-rt-target-delineation/   # NPC 鼻咽癌（551 行）
     ├── orbital-tumor-rt-targets/    # 眼眶肿瘤-实体瘤（1011 行；淋巴瘤见 head-neck-lymphoma-rt-targets §九）
     ├── sinonasal-rt-targets/        # 鼻腔鼻窦癌（592 行）
     ├── salivary-gland-rt-targets/   # 唾液腺癌（838 行）
-    ├── reirradiation-plan-recommend/     # 再程放疗（516 行）
+    ├── reirradiation-plan-recommend/     # 再程放疗（537 行）
     ├── head-neck-lymphoma-rt-targets/  # 头颈部淋巴瘤放疗（953 行）🆕
     ├── head-neck-sarcoma-rt-targets/   # 头颈肉瘤全流程（683 行）🆕——软组织肉瘤+骨肉瘤（颌骨）、HYPORT术前大分割、NCT03539172艾坦、SBRT转移灶
     ├── head-neck-rt-methodology/       # 总纲（v1.0.2）🆕——分期四态/侧性三层/不易切净区/SBRT补量 SER，8 个模块 skill 的 related_skills 上游
     ├── merkel-cell-carcinoma-rt-targets/ # 皮肤默克尔细胞癌 MCC（v1.0.0）🆕——SLNB 分水岭三分、原发灶+引流区、NCCN v2.2026 剂量
 │
-└── head-neck-dvh-plan-review/        # DVH 计划审核（316 行）
+└── head-neck-dvh-plan-review/        # DVH 计划审核（321 行）
 ```
 
 ---
@@ -77,14 +77,14 @@ head-neck-rt-skills/
 
 | 仓库名（目录） | YAML `name` | 行数 | 版本 |
 |:---|---:|---:|:---:|
-| neoadjuvant-deescalation | neoadjuvant-deescalation | 319 | 2.0.4 |
+| neoadjuvant-deescalation | neoadjuvant-deescalation | 341 | 2.0.5 |
 | ~~oral-oropharynx-postop-rt-targets~~ | ~~已删除~~ | — | — |
 | port-oral-postop | port-oral-postop | 923 | 1.6.5 |
 | port-oropharynx-postop | port-oropharynx-postop | 252 | 1.0.4 |
 | oropharynx-definitive-rt | oropharynx-definitive-rt | 336 | 1.1.2 |
 | larynx-rt-targets | larynx-rt-targets | 443 | 1.0.2 |
 | hypopharynx-rt-targets | hypopharynx-rt-targets | 449 | 1.1.1 |
-| adenoid-cystic-carcinoma-rt-targets | adenoid-cystic-carcinoma-rt-targets | 542 | 1.9.3 |
+| adenoid-cystic-carcinoma-rt-targets | adenoid-cystic-carcinoma-rt-targets | 544 | 1.9.3 |
 | hncup-rt-targets | hncup-rt-targets | 543 | 1.1.1 |
 | npc-rt-target-delineation | npc-rt-target-delineation | 551 | 1.3.2 |
 | orbital-tumor-rt-targets | orbital-tumor-rt-targets | 1012 | 1.1.2 |
@@ -92,8 +92,8 @@ head-neck-rt-skills/
 | salivary-gland-rt-targets | salivary-gland-rt-targets | 838 | 1.4.2 |
 | head-neck-lymphoma-rt-targets | head-neck-lymphoma-rt-targets | 953 | 1.2.1 |
 | head-neck-sarcoma-rt-targets | head-neck-sarcoma-rt-targets | 683 | 1.1.1 |
-| reirradiation-plan-recommend | reirradiation-plan-recommend | 516 | 1.7.1 |
-| head-neck-dvh-plan-review | head-neck-dvh-plan-review | 316 | 1.3.4 |
+| reirradiation-plan-recommend | reirradiation-plan-recommend | 537 | 1.8.0 |
+| head-neck-dvh-plan-review | head-neck-dvh-plan-review | 321 | 1.3.5 |
 
 > **注意**：2026-08 已完成目录名统一——全部 Skill 的主仓库目录名与 YAML `name` 一致（`hncup-rt-targets`、`adenoid-cystic-carcinoma-rt-targets`、`head-neck-dvh-plan-review`、`reirradiation-plan-recommend`）。旧目录名（`HNCUP-rt-targets`、`head-neck-acc-rt-targets`、`head-neck-dvh-review`、`head-neck-reirradiation`）与旧 YAML name（`cervical-cup-rt-targets`）均已废弃；GitHub 独立仓库若仍用旧名，靠 301 重定向兼容。
 
@@ -210,7 +210,7 @@ git clone https://github.com/antica1/head-neck-rt-skills.git
 | `oropharynx-definitive-rt` | 独立仓库 | master | v1.1.1 |
 | `port-oral-postop` | 独立仓库 | master | v1.6.2 |
 | `port-oropharynx-postop` | 独立仓库 | master | v1.0.2 |
-| `reirradiation-plan-recommend` | 独立仓库 | master | v1.6.0 |
+| `reirradiation-plan-recommend` | 独立仓库 | master | v1.8.0 |
 | `head-neck-rt-methodology` | 独立仓库 | — | 尚未建仓（聚合仓 v1.0.2） |
 | `merkel-cell-carcinoma-rt-targets` | 独立仓库 | — | 尚未建仓（聚合仓 v1.0.0） |
 | `salivary-gland-rt-targets` | 独立仓库 | master | v1.3.0 |

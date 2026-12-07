@@ -1,7 +1,7 @@
 ---
 name: head-neck-dvh-plan-review
 description: "One-glance DVH plan acceptability assessment for HEAD & NECK radiotherapy — priority-graded OAR constraints (ideal/acceptable tiers), complete SBRT tables (1-15fx from Timmerman 2022), violation severity grading, trade-off decision rules, and actionable dual-report generation."
-version: 1.3.4
+version: 1.3.5
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -80,7 +80,7 @@ metadata:
 | 修正因子 | 条件 | 修正方向 | 示例 |
 |---------|------|---------|------|
 | **分次剂量 <2 Gy** | OAR 实际单次剂量低于 2 Gy/fx | **放宽** | 脊髓 Dmax 47 Gy @1.67 Gy/fx → BED 等效 43 Gy |
-| **部分容积** | 仅 D0.1cc 超标，非 D2cc | **放宽** | Dmax 50 Gy 仅 0.2% 脊髓病变风险 |
+| **部分容积** | 仅小体积超标（如脑干 1-10 cc），非全器官 | **放宽** | 脑干小体积可至 59 Gy；脊髓部分容积另论（SRS 13 Gy/1fx、20 Gy/3fx）。**不得拿全脊髓 Dmax 50 Gy 的 0.2% 当部分容积依据**——那是 2 Gy/fx 全器官 Dmax 的估计，两回事 |
 | **根治性+年轻** | 生存获益 >> OAR 损伤 | **可放宽** ±3-5 Gy | |
 | **姑息/老年/合并症** | OAR 损伤 >> 生存 | **收紧** ±3-5 Gy | |
 | **再程照射** | 有既往 RT 史 | **必须收紧** | 累积 BED<100 Gy₂ |
@@ -266,9 +266,9 @@ metadata:
 
 | 约束 | 原始证据 | 把握 |
 |------|---------|:--:|
-| 脊髓 ≤45 Gy | 大鼠/豚鼠模型外推人类 | ⚠️ |
+| 脊髓 ≤45 Gy | **科室选择**（低于 50 Gy 5 Gy），非 QUANTEC 原文阈值。QUANTEC 脊髓篇 §8（PMID 20171517）：2 Gy/fx 时 45 Gy→0.03%、50 Gy→0.2%、60 Gy→6%、≥69 Gy→50% 脊髓病风险；该估计出自 Schultheiss 2008 **人颈段脊髓模型**（PMID 18243570），尾部依赖所用统计分布 | ⚠️ |
 | 脑干 ≤54 Gy | 动物模型 + 回顾性病例 | ⚠️ |
-| 视神经 ≤55 Gy | QUANTEC 回顾性 | ⚠️ |
+| 视神经/视交叉 ≤54-55 Gy | QUANTEC 视路篇 §8（PMID 20171514）：Dmax <55 Gy 时 RION 罕见（分次 <2 Gy 尤然），>60 Gy 风险显著上升；54 Gy 为科室选择 | ⚠️ |
 | 腮腺 Dmean ≤26 Gy（院内目标） | **多个 IMRT 临床系列**；QUANTEC 另有成对腺体规则（单侧<20 或双侧<25 Gy，PMID 20171519） | ✅ |
 | 下颌骨 Dmax ≤70 Gy | 临床回顾（混杂因素多） | ⚠️ |
 | 晶状体 ≤6-10 Gy | **良好剂量-效应曲线** | ✅ |
@@ -297,6 +297,10 @@ metadata:
 | Rancati T, Schwarz M, Allen AM, et al. Radiation dose-volume effects in the larynx and pharynx (QUANTEC). *IJROBP* 2010;76(3 Suppl):S64-9 | **PMID 20171520** — 喉 Dmean≤44 Gy、V50≤27% |
 | Grosinger A, Roovers A, Bergerud KMB, et al. Critical Review of Cataractogenesis and Lens Contouring in Radiation Oncology. *Adv Radiat Oncol* 2026;11(10):102100 | **PMID 42382431** — 晶体阈值与勾画规范 |
 | Deasy JO, et al. Radiation dose-volume effects on salivary gland function (QUANTEC). *IJROBP* 2010;76(3 Suppl):S58-63 | **PMID 20171519** — 腮腺成对腺体规则：单侧 Dmean<20 Gy 或双侧<25 Gy |
+| Radiation dose-volume effects in the spinal cord (QUANTEC). *IJROBP* 2010;76(3 Suppl):S42-9 | **PMID 20171517**（Kirkpatrick 等）— §8：2 Gy/fx 时 45 Gy→0.03%、50 Gy→0.2%、60 Gy→6%、≥69 Gy→50% |
+| Schultheiss TE. 人颈段脊髓剂量-反应模型. *IJROBP* 2008;71(5):1455-9 | **PMID 18243570** — QUANTEC 脊髓 §8 风险估计的源头（人数据，非动物外推） |
+| Radiation associated brainstem injury (QUANTEC). *IJROBP* 2010;76(3 Suppl):S36-41 | **PMID 20171516** — §8：全脑干 54 Gy 常规分割严重/永久神经损伤风险有限；1-10 cc 小体积可至 59 Gy |
+| Radiation dose-volume effects of optic nerves and chiasm (QUANTEC). *IJROBP* 2010;76(3 Suppl):S28-35 | **PMID 20171514** — §8：Dmax <55 Gy 时 RION 罕见（分次 <2 Gy 尤然） |
 
 ---
 
@@ -304,6 +308,7 @@ metadata:
 
 | 日期 | 版本 | 更新内容 |
 |------|:----:|---------|
+| 2026-12-03 | v1.3.5 | 脊髓证据行改准——45 Gy 是科室选择，QUANTEC §8 的 0.03%/0.2%/6%/50% 出自 Schultheiss 2008 **人**颈段脊髓模型（原写「大鼠/豚鼠外推」有误）；部分容积修正因子不得借用全脊髓 Dmax 风险数；视路行补 §8 原意与 PMID 20171514；参考文献补 4 条（20171517/18243570/20171516/20171514，卷期页经 esummary 核） |
 | 2026-11-29 | v1.3.4 | 文献补入 5 条：SFRO 2025 OAR 限量共识（PMID 42566858）、食管入口肌 EIM 软约束行（PMID 42726920）、味蕾区黏膜折点 20 Gy（PMID 43067921）、等效剂量换算须写明模型与假设及三种 EQD2 不可平移（PMID 42778491、43063525） |
 | 2026-11-02 | v1.3.3 | 腮腺约束口径澄清——26/30 Gy 标注为院内 IMRT 协议目标（非 QUANTEC），补 QUANTEC 成对腺体规则（单侧<20 Gy 或双侧<25 Gy，Deasy 2010 PMID 20171519）；源于 pymedphys PR #2033 评审 |
 | 2026-10-13 | v1.3.2 | 新增软约束两行——**晶体**（≤5 Gy / <10 Gy，Henk 1993 PMID 8478231）与**喉未受累**（Dmean ≤40 / <44 Gy、V50≤27%，QUANTEC PMID 20171520）；来源经 PubMed 核实并入参考文献 |

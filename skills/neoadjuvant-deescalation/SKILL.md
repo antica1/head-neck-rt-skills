@@ -1,14 +1,14 @@
 ---
 name: neoadjuvant-deescalation
 description: "Radiotherapy de-escalation after neoadjuvant chemo-immunotherapy — applies to BOTH postoperative PORT (oral cavity + oropharynx) and definitive RT (oropharynx). pCR/MPR/non-MPR stratified decision-making, surgical de-escalation modifiers, SBRT boost strategy, immune cell pool preservation, and OAR comparison across response grades."
-version: 2.0.4
+version: 2.0.5
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
   hermes:
     tags: [head-neck, radiotherapy, neoadjuvant, de-escalation, chemoimmunotherapy, SBRT]
-    triggers_on: [化免新辅助, 新辅助化疗, 新辅助免疫, 降阶梯, 降级, pCR, MPR, 替雷利珠, 白蛋白紫杉醇, 顺铂新辅助, neoadjuvant, de-escalation, PORT降级, 根治性RT降级, 放疗中断, 停疗, 放弃放疗, 靶区教学, 教学版]
-    related_skills: [port-oral-postop, port-oropharynx-postop, oropharynx-definitive-rt]
+    triggers_on: [化免新辅助, 新辅助化疗, 新辅助免疫, 降阶梯, 降级, pCR, MPR, 替雷利珠, 白蛋白紫杉醇, 顺铂新辅助, neoadjuvant, de-escalation, PORT降级, 根治性RT降级, 放疗中断, 停疗, 放弃放疗, 靶区教学, 教学版, 鼻咽癌诱导后降剂量, NPC减量, 鼻咽癌放疗减量, 转移性鼻咽癌放疗]
+    related_skills: [port-oral-postop, port-oropharynx-postop, oropharynx-definitive-rt, npc-rt-target-delineation]
 ---
 
 > **原创声明**：九院放疗中心原创框架，CC BY-NC-SA 4.0。引用：朱国培, 上海九院放疗中心. 头颈肿瘤放疗靶区勾画 Skill 系列 [OL]. GitHub: antica1, 2026.
@@ -256,6 +256,27 @@ MPR A 型 + 切缘中重度异型增生同时存在时的执行细则：
 
 ---
 
+### 2.6 鼻咽癌根治性 RT 减量（化免/化疗诱导应答后，含 de novo 转移性应答者）
+
+> 触发：NPC 诱导后拟行鼻咽+颈部根治性 RT，问"能否降剂量"。靶区勾画规则见 `npc-rt-target-delineation`；本段只管减量维度与下限。
+
+**三个维度按证据强度排序：降体积 > 降 elective 剂量 > 降 GTV 剂量。**
+
+| 维度 | 证据 | 落点 |
+|---|---|---|
+| **降体积** | Ⅲ期非劣效（NCT04384627，PMID 39970442）：诱导后按化疗后体积勾画，3 年 LRFS 91.5% vs 91.2%，3–4 级急性黏膜炎 19.8% vs 34.1%、晚期中耳炎与口干下降——**剂量一分未减**（人群为 M0） | 应答者默认采用；颅底骨破坏/窦腔/海绵窦范围仍按化疗前影像 |
+| **降 elective 剂量** | NPC 大队列 elective 45 Gy EQD2，5 年区域控制 97.3%、孤立失败 0.7%（PMID 42790787）；UPGRADE-RT elective 43 vs 50 Gy 物理量黏膜炎/吞咽获益（PMID 41057084，HNSCC 非 NPC，只作方向性外推） | 选择性颈 54→50 Gy 物理量（EQD2 50），下限 45 EQD2 |
+| **降 GTV 剂量** | 成人诱导应答者原发灶降至物理 60 Gy（EQD2 60）已有局部控制劣于标准剂量的报道（NCT06313450 设计背景；该试验用双门槛：退缩≥75%＋EBV DNA 转阴，残留＋6 Gy 加量，结果未读出）；response-adapted 减至 66 Gy 的Ⅱ期长期疗效保持（PMID 36179488，Xue F, Oral Oncol 2022，桂林团队）；de novo mNPC 60 Gy/25 次 vs 69.96/33 随机Ⅱ期 n=28 无免疫背景、未见劣效但 1 例黏膜坏死，检验效能不足（PMID 37480994） | **GTVnx 66–68.2 Gy/30–31 次（2.2 Gy，EQD2 67–69）是证据落点；试验外原发 EQD2 不降到 65 以下** |
+
+**规则**：
+- 转移人群Ⅲ期 OS 获益建立在 GTVnx 70 Gy/33 次（PMID 32701129：GTVnx 70 / GTVnd 60–66 / PTV1 56–66 / PTV2 50–60）——mNPC 没有减剂量随机数据，减剂量比 LANPC 更保守，减体积收益照样适用。
+- 激进减量的反指征信号（任一在案→GTV 层不降）：EBV DNA 未转阴（低水平可测即算）、残留灶未 CR（含转移灶）、颅底骨破坏、影像 ENE 可疑。
+- EQD2 锚点（α/β=10，2.2 Gy/次）：69.96/33=70.7；68.2/31=69.3；66/30=67.1；60/25=62；60/30=60。估算降幅用脚本核算，不心算。
+- 免疫同期：卡度尼利＋IC＋CCRT 的Ⅲ期在研（GEMSTONE，NCT05587374）；PD-1/CTLA-4 双抗较 PD-1 单抗放大黏膜炎/放射性皮炎；mNPC 放疗期同步 PD-1 劣于序贯（PMID 42828792）——同期决策须知情＋每周评估。
+- 减量不免除转移灶巩固：转移灶 SBRT＋IO 随机Ⅱ期改善 PFS（PMID 39454735）。
+
+---
+
 ## 三、SBRT 增强化免——术前新辅助的进阶策略
 
 > 来源：九院朱国培团队 2026 综述。该策略处于临床试验阶段。
@@ -313,6 +334,7 @@ NACI + SBRT → pCR/MPR ↑ (目标>60-80%)
 | 2026-10-12 | v2.0.2 | 2026-10-12 朱国培批复：新增 §1.4B MPR 与切缘异型增生两线并行细则（范围线/剂量线/加量线/化疗线，异型增生不做同期化疗）；§1.6 评分表加注异型增生按切缘近/阳性计 −2 分且不阻止降范围 |
 | 2026-10-16 | v2.0.3 | 新增 §2.5 根治性放疗中断/放弃后的路径：未完成≠失败、疗效判定时点、续程窗口、挽救手术时机与切缘优先、术前敲定术后放疗意愿、再程累积 EQD2 |
 | 2026-11-29 | v2.0.4 | 纳入 4 条主任批准文献要点：免疫联合化疗新辅Ⅱ期（PMID 41385730）、HPV− 深度缓解 66 Gy 免 ENI（PMID 42225195）、反应适应手术 RAS（PMID 42585750）、放疗-免疫时序（PMID 42828792） |
+| 2026-12-04 | v2.0.5 | 新增 §2.6 鼻咽癌根治性 RT 减量（降体积>降elective>降GTV 三维证据表、mNPC 70Gy 证据基线、激进减量反指征信号、EQD2 锚点、同期免疫注意项）；触发词与 related_skills 补 NPC |
 
 > ⚠️ **免责声明**：本方案由 AI 辅助生成，最终临床决策由经治医师负责。
 > 根治性 RT 降级（第二节）和 SBRT 增强（第三节）为前沿探索性内容——仅在临床研究背景下参考。

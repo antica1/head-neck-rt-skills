@@ -1,7 +1,7 @@
 ---
 name: reirradiation-plan-recommend
 description: "头颈癌再程放疗方案推荐——患者选择/灾难风险走廊/空间剂量累积/Quad-Shot/SBRT+IO/BED计算。Re-irradiation — patient selection, catastrophic risk corridor, spatial dose accumulation, Quad-Shot, SBRT+IO."
-version: 1.7.1
+version: 1.8.0
 author: Zhu Guopei / Shanghai Ninth People's Hospital
 license: CC BY-NC-SA 4.0
 metadata:
@@ -492,6 +492,28 @@ You R, et al. *Lancet* 2023;401(10380):917-927, PMID 36842439（144 例，HR for
 **靶区**：见 `npc-rt-target-delineation` 复发再程节 + 本 skill `references/npc-reirradiation.md`。核心一句——首程的预防性规则全部作废，只照复发灶与解剖连续通路。
 
 **累积裁决的表述纪律**：NPC 首程肿瘤区已 70 Gy，颅底复发的肿瘤区累积晚期 EQD2 必然 >90 Gy；把总账数字当否决门槛是方法错误。裁决落在具体 OAR（脑干/视路/颞叶/颈动脉）的空间重叠 near-max（铁律 18/21/22）。
+
+### 6.11 机构示例：UMich 既往剂量折算方案（ADRO 2019 附录 E2）
+
+> **性质声明**：密歇根大学再程物理会诊流程的机构工具，原文首页自述 "not endorsed by University of Michigan for use outside of University of Michigan. Document provided for example only."——**机构共识，非验证约束**，仅供示例引用。出处：*Adv Radiat Oncol* 2019（PMID 31681862，PMC6817723，DOI 10.1016/j.adro.2019.05.007）附录 E2；英文原件 mmc2.pdf 存档于 `D:\AI 工作\pymedphys-PR2033\外部表审计\ADRO_AppendixE2_原件_mmc2.pdf`。口径为**累计 EQD2（Max to 0.1cc，全表 α/β=2.5）**，与本 skill 的单程物理剂量限值不同量纲，不可直接互换。
+
+**折算机制（与铁律 1 修复四档的差异：UMich 对「既往剂量」打折，修复四档对「残余组织」打折）**：
+
+| 既往照射间隔 | 既往剂量折算折扣 |
+|---|---|
+| <3 月 | 0%（全额计入） |
+| 3–6 月 | 10% |
+| 6 月–1 年 | 25% |
+| 1–3 年 | 50% |
+| >3 年 | 50%（表头建议，封顶） |
+
+例外档：肾脏全 0%（ALARA 不打折）；十二指肠/胃 0/0/10/25；小肠 0/0/25/25；肝与肺用**另一套时间档（6 月–2 年 / >2 年）**：肝 0/0/50/100（限值 NTCP limited）、肺 0/0/25/50（限值 customized per case）。
+
+**头颈相关累计上限（EQD2 Gy）**：脊髓 50（距靶区 <2 mm 时 55）、脑干 64、视交叉 54、视神经 54、视网膜 50、臂丛 70、马尾 60、骶丛 70、食管 70、气管/支气管 70、胸壁 100。
+
+**中文照片版译文勘误**（原表为英文，照片系翻译件）：①「肾丛」应为**臂丛**（Brachial Plexus）；②肝/肺小表时间档与主表不同（见上）；③照片漏掉了原件的 example-only 免责声明。
+
+**用法**：病例报告如采用 UMich 折算口径，须注明出处与「机构共识」性质；默认仍走铁律 1 修复四档，两套机制不得混算。
 
 ---
 

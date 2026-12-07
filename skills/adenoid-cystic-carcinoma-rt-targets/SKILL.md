@@ -7,7 +7,7 @@ license: CC BY-NC-SA 4.0
 metadata:
   hermes:
     tags: [head-neck, radiotherapy, target-delineation, adenoid-cystic-carcinoma, perineural, skull-base]
-    triggers_on: [腺样囊性癌, 腺样囊性, ACC, 筛状型, 管状型, 实体型, 神经侵犯, 嗜神经, PNI, 神经内侵犯, 面神经径路, 三叉神经, V3神经, 卵圆孔, 圆孔, 翼腭窝, 海绵窦, 颅底孔道, Meckel腔, 腮腺ACC, 舌下腺ACC, 硬腭ACC, 鼻腔鼻窦ACC, ACC术后放疗, 腺样囊性癌复发, 骨寡转移, 肺转移, CAP方案, adenoid cystic carcinoma, perineural invasion, skull base foramen, 靶区教学, 教学版]
+    triggers_on: [腺样囊性癌, 腺样囊性, ACC, 筛状型, 管状型, 实体型, 神经侵犯, 嗜神经, PNI, 神经内侵犯, 面神经径路, 三叉神经, V3神经, 卵圆孔, 圆孔, 翼腭窝, 海绵窦, 颅底孔道, Meckel腔, 腮腺ACC, 舌下腺ACC, 硬腭ACC, 鼻腔鼻窦ACC, ACC术后放疗, 腺样囊性癌复发, 骨寡转移, 肺转移, CAP方案, PSMA, Lu-PSMA, 放射配体治疗, 诊疗一体化, adenoid cystic carcinoma, perineural invasion, skull base foramen, 靶区教学, 教学版]
     related_skills: [salivary-gland-rt-targets, orbital-tumor-rt-targets, reirradiation-plan-recommend, head-neck-dvh-plan-review]
 ---
 > **原创声明**：九院放疗中心原创框架，CC BY-NC-SA 4.0。引用：朱国培, 上海九院放疗中心. 头颈肿瘤放疗靶区勾画 Skill 系列 [OL]. GitHub: antica1, 2026.
@@ -45,6 +45,8 @@ metadata:
 
 
 # 头颈部腺样囊性癌术后放疗靶区勾画指南
+
+> PSMA 诊疗一体化（salvage 系统选项）证据表与 PMID：见 `references/psma-theranostics.md`。
 
 ## 🔴 铁律清单（出报告前逐条核验）
 
